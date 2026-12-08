@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>打倒JRA | 開発基盤テスト</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #222; font-family: system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic', sans-serif; }
+    header { background: #23834a; color: white; padding: 16px; text-align: center; }
+    h1 { margin: 0; font-size: 22px; }
+    main { max-width: 420px; margin: 0 auto; padding: 48px 24px; text-align: center; }
+    #count { display: block; font-size: clamp(48px, 12vw, 80px); font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; margin-bottom: 24px; }
+    button { width: 100%; min-height: 52px; border: 0; border-radius: 6px; padding: 12px; background: #23834a; color: white; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+    button:active { background: #176136; }
+    button:focus-visible { outline: 3px solid #173d85; outline-offset: 4px; }
+    #status { font-size: 13px; color: #a12626; margin-top: 16px; }
+    #status:empty { display: none; }
+  </style>
+</head>
+<body>
+  <header><h1>打倒JRA</h1></header>
+  <main>
+    <output id="count" aria-label="現在の数字" aria-live="polite">0</output>
+    <button id="increment" type="button">増やす</button>
+    <p id="status" role="status"></p>
+  </main>
+  <script>
+    'use strict';
+    // 保存キーにバージョン番号を付け、将来のデータ移行に備える。
+    const SAVE_KEY = 'datou-jra:counter:v1';
+    const countEl = document.getElementById('count');
+    const button = document.getElementById('increment');
+    const statusEl = document.getElementById('status');
+    let count = 0;
+
+    function render() {
+      countEl.textContent = String(count);
+    }
+
+    function load() {
+      try {
+        const saved = localStorage.getItem(SAVE_KEY);
+        if (saved === null) return;
+        const parsed = JSON.parse(saved);
+        if (!Number.isSafeInteger(parsed) || parsed < 0) {
+          throw new Error('Invalid save data');
+        }
+        count = parsed;
+      } catch (error) {
+        statusEl.textContent = '保存データを読み込めませんでした。初期値から表示します。';
+      }
+    }
+
+    function save() {
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(count));
+        statusEl.textContent = '';
+      } catch (error) {
+        statusEl.textContent = '自動保存できませんでした。ブラウザの保存設定を確認してください。';
+      }
+    }
+
+    button.addEventListener('click', () => {
+      if (count === Number.MAX_SAFE_INTEGER) {
+        statusEl.textContent = '数字の上限に達しました。';
+        return;
+      }
+      count += 1;
+      render();
+      save();
+    });
+
+    load();
+    render();
+  </script>
+</body>
+</html>
