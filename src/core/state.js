@@ -27,6 +27,12 @@ export function createState(storage) {
       this.story = finishStory(this.story);
       this.errors.story = !write(STORY_KEY, this.story, storage);
     },
+    enterMission() {
+      if (!this.story?.completed || this.story.scenarioId !== 'prologue') return false;
+      this.story = { ...this.story, route: 'mission01' };
+      this.errors.story = !write(STORY_KEY, this.story, storage);
+      return true;
+    },
     setLargeText(value) {
       this.settings = { largeText: value };
       this.errors.settings = !write(SETTINGS_KEY, this.settings, storage);

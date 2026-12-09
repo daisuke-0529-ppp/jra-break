@@ -1,17 +1,17 @@
-// シナリオ本文・背景・立ち絵はここで管理。IDは公開後も変更しない。
+// 文章・改行（\n）・演出をここで編集。公開済みの場面IDは変更しない。
 const hero = { image: './assets/images/title-hero.svg', alt: '主人公（仮イラスト）' };
 export const prologue = {
   id: 'prologue', route: 'prologue', chapter: '序章', title: '俺の金を返せ',
   nextMission: { number: '01', title: 'JRAに損させろ' },
   scenes: [
-    { id: 'weekend', speaker: '', text: '毎週末、競馬場に通っていた主人公。', background: 'day', location: 'ある週末・競馬場' },
-    { id: 'hope', speaker: '主人公', text: '今週こそは勝てる。\n来週こそは取り返せる。', background: 'day', location: '競馬場' },
-    { id: 'empty-wallet', speaker: '', text: 'そう信じて馬券を買い続けた結果、財布の中身は空っぽになっていた。', background: 'evening', location: 'レース終了後' },
-    { id: 'bank', speaker: '主人公', text: 'JRA信用金庫。\n毎週欠かさず預金しているのに、一向に引き出せない。', background: 'evening', location: '競馬場・帰り道' },
-    { id: 'facilities', speaker: '主人公', text: 'そのくせ警備員は何人もいる。照明は煌々と輝き、芝生は俺の家の庭よりも綺麗だ。', background: 'evening', location: '競馬場・帰り道' },
-    { id: 'realization', speaker: '主人公', text: '……全部、俺たちの金じゃないか？', background: 'resolve', location: '競馬場・帰り道', character: hero },
-    { id: 'anger', speaker: '主人公', text: '許すまじ、JRA。', background: 'resolve', location: '競馬場・帰り道', character: hero },
-    { id: 'promise', speaker: '主人公', text: '今まで預けた金、利子をつけて全部返してもらうぞ。', background: 'resolve', location: '競馬場・帰り道', character: hero },
-    { id: 'title-call', speaker: '', text: 'これは、一人の競馬民による壮大な取り立ての物語。', background: 'resolve', location: '逆襲の始まり', character: hero },
+    { id: 'weekend', speaker: '', text: '毎週末、競馬場に通っていた主人公。', background: 'day', location: 'ある週末・競馬場', visual: { type: 'race', icon: '🏇', label: '週末の楽しみ' }, effect: 'enter' },
+    { id: 'hope', speaker: '主人公', text: '今週こそは勝てる。\n来週こそは取り返せる。', background: 'day', location: '競馬場', visual: { type: 'hope', icon: '🎫', label: '今週こそ！' }, effect: 'pop' },
+    { id: 'empty-wallet', speaker: '', text: 'そう信じて馬券を買い続けた結果、\n財布の中身は空っぽになっていた。', background: 'evening', location: 'レース終了後', visual: { type: 'wallet', icon: '👛', label: '残高 0円' }, effect: 'drop' },
+    { id: 'bank', speaker: '主人公', text: 'JRA信用金庫。\n毎週欠かさず預金しているのに、\n一向に引き出せない。', background: 'evening', location: '競馬場・帰り道', visual: { type: 'bank', icon: '📒', label: '引き出し 0円' }, effect: 'enter' },
+    { id: 'facilities', speaker: '主人公', text: 'そのくせ警備員は何人もいる。\n照明は煌々と輝き、芝生は俺の家の庭よりも綺麗だ。', background: 'evening', location: '競馬場・帰り道', visual: { type: 'facilities', icon: '🏟️', label: '立派な競馬場' }, effect: 'enter' },
+    { id: 'realization', speaker: '主人公', text: '……全部、俺たちの金じゃないか？', background: 'resolve', location: '競馬場・帰り道', character: hero, visual: { type: 'realization', label: '！？' }, effect: 'pop' },
+    { id: 'anger', speaker: '主人公', text: '許すまじ、JRA。', background: 'resolve', location: '競馬場・帰り道', character: hero, visual: { type: 'anger', label: '許すまじ！' }, effect: 'shake' },
+    { id: 'promise', speaker: '主人公', text: '今まで預けた金、\n利子をつけて全部返してもらうぞ。', background: 'resolve', location: '競馬場・帰り道', character: hero, visual: { type: 'promise', label: '取り立て開始！' }, effect: 'pop' },
+    { id: 'title-call', speaker: '', text: 'これは、一人の競馬民による\n壮大な取り立ての物語。', background: 'resolve', location: '逆襲の始まり', visual: { type: 'title', label: '打倒JRA' }, effect: 'pop' },
   ],
 };

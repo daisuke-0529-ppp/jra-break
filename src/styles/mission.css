@@ -1,0 +1,13 @@
+.mission-page { max-width:560px; margin:auto; padding:17px 16px 24px; }
+.mission-banner { background:#2467b5; color:white; padding:16px 10px; text-align:center; border-bottom:4px solid #174778; border-radius:6px; }
+.mission-banner span { font-size:.8rem; letter-spacing:.12em; font-weight:900; color:#ffe174; }
+.mission-banner h1 { font-size:clamp(22px,7vw,34px); margin:2px 0; line-height:1.3; }
+.mission-intro { display:grid; place-items:center; background:#fff4c7; padding:8px; }
+.mission-intro img { width:min(100%,280px); height:auto; }
+.mission-intro p { font-weight:800; margin:0; }
+.mission-page h2 { margin:18px 0 0; font-size:1.1rem; border-bottom:2px solid #2467b5; }
+.mission-page > p { font-size:.9rem; }
+.mission-list { margin:10px 0; padding:0; list-style:none; counter-reset:mission; }
+.mission-list li { counter-increment:mission; display:flex; align-items:center; gap:10px; padding:9px 5px; border-bottom:1px solid var(--line); font-weight:700; }
+.mission-list li::before { content:counter(mission,decimal-leading-zero); color:var(--blue); font-size:.8rem; }
+.mission-list li span { font-size:1.4rem; }

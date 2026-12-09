@@ -6,16 +6,18 @@ import { titlePage } from './pages/title.js';
 import { settingsPage } from './pages/settings.js';
 import { counterPage } from './pages/counter.js';
 import { prologuePage } from './chapters/prologue/page.js';
-const VERSION = '0.0.6';
+import { mission01Page } from './chapters/chapter01/mission01/page.js';
+const VERSION = '0.0.7';
 let novelView = null;
 const state = createState();
 const app = document.getElementById('app');
-const pages = { title: titlePage, settings: settingsPage, counter: counterPage, prologue: prologuePage };
-const titles = { title: 'タイトル', settings: '設定', counter: '開発基盤テスト', prologue: '序章 俺の金を返せ' };
+const pages = { title: titlePage, settings: settingsPage, counter: counterPage, prologue: prologuePage, mission01: mission01Page };
+const titles = { title: 'タイトル', settings: '設定', counter: '開発基盤テスト', prologue: '序章 俺の金を返せ', mission01: 'MISSION 01' };
 function applySettings() { document.documentElement.classList.toggle('large-text', state.settings.largeText); }
 function render(route) {
   novelView?.dispose(); novelView = null;
   if (route === 'prologue' && !state.story) { navigate('title', true); route = 'title'; }
+  if (route === 'mission01' && (!state.story?.completed || state.story.route !== 'mission01')) { navigate('title', true); route = 'title'; }
   applySettings();
   app.innerHTML = layout(pages[route](state), VERSION);
   if (route === 'prologue') novelView = mountNovel(app, state.story);
@@ -37,6 +39,9 @@ app.addEventListener('click', event => {
       break;
     case 'novel-skip':
       if (state.story && !state.story.completed && window.confirm('このストーリーを最後までスキップしますか？')) { state.skipNovel(); render('prologue'); }
+      break;
+    case 'mission-enter':
+      if (state.enterMission()) navigate('mission01');
       break;
     case 'increment': {
       const message = state.increment();

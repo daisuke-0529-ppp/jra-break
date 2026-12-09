@@ -1,7 +1,7 @@
 import { storyPosition } from '../core/novel.js';
 export function titlePage(state) {
   const position = state.story ? storyPosition(state.story) : null;
-  const progress = position ? (state.story.completed ? '序章 クリア済み' : `序章　俺の金を返せ（${position.index+1}/${position.total}）`) : 'セーブデータがありません';
+  const progress = position ? (state.story.route === 'mission01' ? 'MISSION 01　JRAに損させろ' : state.story.completed ? '序章 クリア済み' : `序章　俺の金を返せ（${position.index+1}/${position.total}）`) : 'セーブデータがありません';
   return `<section class="title-hero" aria-labelledby="game-title">
     <p class="hero-kicker">競馬政治経営シミュレーション</p>
     <h1 id="game-title" class="game-logo"><span class="logo-jp">打倒</span><span class="logo-jra">JRA</span></h1>

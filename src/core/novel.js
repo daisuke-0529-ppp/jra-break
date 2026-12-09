@@ -10,10 +10,12 @@ export function normalizeStory(value) {
   // 0.0.4/0.0.5 の旧セーブは序章の先頭に引き継ぐ。
   if (value.route === 'prologue' && !('scenarioId' in value) && !('sceneId' in value) && !('completed' in value)) return initialStory();
   const scenario = getScenario(value.scenarioId);
-  if (!scenario || value.route !== scenario.route || typeof value.completed !== 'boolean') return null;
+  if (!scenario || typeof value.completed !== 'boolean') return null;
+  const missionRoute = scenario.id === 'prologue' && value.completed && value.route === 'mission01';
+  if (value.route !== scenario.route && !missionRoute) return null;
   const index = scenario.scenes.findIndex(s => s.id === value.sceneId);
   if (index < 0 || (value.completed && index !== scenario.scenes.length - 1)) return null;
-  return { version: 1, route: scenario.route, scenarioId: scenario.id, sceneId: value.sceneId, completed: value.completed };
+  return { version: 1, route: missionRoute ? 'mission01' : scenario.route, scenarioId: scenario.id, sceneId: value.sceneId, completed: value.completed };
 }
 export function storyPosition(story) {
   const scenario = getScenario(story.scenarioId);

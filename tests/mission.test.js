@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createState } from '../src/core/state.js';
+import { initialStory, normalizeStory, finishStory, storyPosition } from '../src/core/novel.js';
+import { currentRoute } from '../src/core/router.js';
+import { mission01Page } from '../src/chapters/chapter01/mission01/page.js';
+import { novelPage } from '../src/components/novel.js';
+const memory = () => { const map = new Map(); return {getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)}; };
+test('mission is locked until prologue is complete',()=>{const a=createState(memory());assert.equal(a.enterMission(),false);a.start();assert.equal(a.enterMission(),false);assert.equal(a.story.route,'prologue');});
+test('completed old story can unlock mission and persist route',()=>{const s=memory();let a=createState(s);a.start();a.skipNovel();a=createState(s);assert.equal(a.enterMission(),true);assert.equal(createState(s).story.route,'mission01');assert.equal(a.story.sceneId,'title-call');assert.equal(a.story.completed,true);});
+test('invalid mission route rejected without completion',()=>{assert.equal(normalizeStory({...initialStory(),route:'mission01'}),null);assert.equal(normalizeStory({...finishStory(initialStory()),route:'mission01'}).route,'mission01');});
+test('starting again resets mission without changing old counter',()=>{const a=createState(memory());a.increment();a.start();a.skipNovel();a.enterMission();a.start();assert.equal(a.story.route,'prologue');assert.equal(a.story.completed,false);assert.equal(a.counter,1);});
+test('mission route and explicit development status',()=>{assert.equal(currentRoute('#/mission01'),'mission01');assert.match(mission01Page({errors:{story:false}}),/ミニゲーム開始（開発中）/);});
+test('nine distinct visual types and scene ids stay stable',()=>{const {scenario}=storyPosition(initialStory());assert.deepEqual(scenario.scenes.map(x=>x.id),['weekend','hope','empty-wallet','bank','facilities','realization','anger','promise','title-call']);assert.equal(new Set(scenario.scenes.map(x=>x.visual.type)).size,9);for(const scene of scenario.scenes){const html=novelPage({story:{...initialStory(),sceneId:scene.id},errors:{story:false}});assert.ok(html.includes('visual-'+scene.visual.type));assert.ok(html.includes('effect-'+scene.effect));}});
+test('explicit line breaks and hidden pending text supported',()=>{const html=novelPage({story:{...initialStory(),sceneId:'hope'},errors:{story:false}});assert.match(html,/今週こそは勝てる。\n来週こそは取り返せる。/);assert.match(html,/novel-pending/);});
