@@ -46,3 +46,22 @@
 @media (min-width:681px) { #app { border-inline:1px solid var(--line); } .title-hero { padding-top:24px; } }
 @media (max-width:350px) { .header-note { font-size:.58rem; } .title-menu { padding-inline:14px; } .hero-sub { font-size:.69rem; } }
 @media (prefers-reduced-motion:reduce) { .menu-button.primary:active { transform:none; } }
+.quick-nav{display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:5px 15px;border-bottom:1px solid #d8e2ed;background:#f4f8fd;font-size:.75rem;font-weight:700;}
+.quick-nav a{text-decoration:none;color:#2467b5;padding:4px 1px;}
+/* 章の進行と短い共通演出。 */
+.chapter-page h1{font-size:1.55rem;margin:3px 0 15px;}
+.chapter-summary{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;font-size:.83rem;color:#174778;}
+.chapter-summary strong{font-size:1rem;}
+.chapter-progress{height:8px;border-radius:9px;background:#e1e8ef;overflow:hidden;margin:7px 0 12px;}.chapter-progress i{height:100%;display:block;background:#2467b5;}
+.chapter-list{list-style:none;padding:0;margin:0 0 15px;display:grid;gap:8px;}
+.chapter-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 8px;background:#fff;border:1px solid #ccd9e5;border-radius:7px;text-align:left;}
+.chapter-row small,.chapter-row b{display:block;}.chapter-row small{font-size:.68rem;color:#536478;}.chapter-row b{font-size:.93rem;line-height:1.4;overflow-wrap:anywhere;}.chapter-status-icon{font-size:1.25rem;text-align:center;}.chapter-status{font-size:.69rem;font-weight:800;white-space:nowrap;}.chapter-locked{background:#f1f3f6;color:#637286;}.chapter-clear{background:#f1f8f6;color:#24754f;}.chapter-current,.chapter-new{background:#fff3cd;border:2px solid #e2a744;color:#174778;}.chapter-new .chapter-status{color:#c74b25;}.chapter-new{animation:chapter-reveal .65s .15s both;}
+.chapter-page .menu-button{margin-top:9px;}
+.game-effect{border:0;border-radius:13px;padding:0;width:min(calc(100% - 28px),420px);max-height:calc(100% - 30px);overflow:auto;background:white;color:#21334b;box-shadow:0 12px 45px #0c254d65;}
+.game-effect::backdrop{background:#122942aa;}
+.effect-card{padding:16px;text-align:center;}.effect-card h2{font-size:1.35rem;margin:0 0 9px;line-height:1.4;}.effect-kicker{font-weight:900;font-size:.78rem;letter-spacing:.13em;color:#c74b25;margin:0 0 5px;}.action-art{width:100%;display:block;border:1px solid #cfdeea;border-radius:8px;}.effect-note{font-weight:800;color:#2467b5;margin:7px 0 0;}.effect-skip{border:0;background:transparent;color:#536478;font-size:.83rem;padding:8px 16px;cursor:pointer;}.unlock-spark{font-size:2.5rem;line-height:1.1;margin:4px 0 14px;animation:chapter-reveal .6s both;}.chapter-unlock .chapter-summary{font-size:.76rem;}.chapter-unlock .chapter-row{padding:7px 6px;}.chapter-unlock .chapter-list{gap:5px;}.chapter-unlock .chapter-row b{font-size:.85rem;}
+.fx-bob{animation:fx-bob .38s ease-in-out infinite alternate;}.fx-pulse{animation:fx-pulse .38s ease-in-out infinite alternate;}.fx-rise{animation:fx-rise .55s ease-out both;transform-box:fill-box;transform-origin:center;}
+@keyframes fx-bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}@keyframes fx-pulse{from{opacity:.3}to{opacity:1}}@keyframes fx-rise{from{opacity:0;transform:translateY(15px) scale(.8)}to{opacity:1;transform:none}}@keyframes chapter-reveal{0%{opacity:.25;transform:scale(.92)}65%{transform:scale(1.035)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fx-bob,.fx-pulse,.fx-rise,.chapter-new,.unlock-spark{animation:none!important;}}
+.unlock-spark{position:relative;height:48px;}.unlock-spark span{position:absolute;inset:0;}.lock-before{animation:lock-before .45s both;}.lock-after{animation:lock-after .55s .4s both;}@keyframes lock-before{0%,75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.8)}}@keyframes lock-after{0%{opacity:0;transform:scale(.7)}65%{opacity:1;transform:scale(1.2)}100%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.lock-before{display:none}.lock-after{animation:none}}

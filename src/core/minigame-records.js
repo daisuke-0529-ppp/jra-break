@@ -1,6 +1,6 @@
-import {rounds} from '../data/minigames/mission01.js?v=0.0.15';
-import {MAX_ACTIONS} from './minigame.js?v=0.0.15';
-import {normalizeMission} from './mission-progress.js?v=0.0.15';
+import {rounds} from '../data/minigames/mission01.js?v=0.0.29';
+import {MAX_ACTIONS} from './minigame.js?v=0.0.29';
+import {normalizeMission} from './mission-progress.js?v=0.0.29';
 export const RECORDS_KEY='datou-jra:minigame-records:v1';
 const integer=(n,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
 export function normalizeRecords(value){

@@ -1,4 +1,4 @@
-const routes = new Set(['title', 'prologue', 'settings', 'counter', 'mission01', 'mission01-after', 'mission02', 'mission03', 'minigames']);
+const routes = new Set(['title', 'prologue', 'settings', 'counter', 'mission01', 'mission01-after', 'mission02', 'mission03', 'mission04', 'mission05', 'mission06', 'mission07', 'mission08', 'mission09', 'mission10', 'mission11', 'mission12', 'mission13', 'mission14', 'mission15', 'minigames', 'chapters']);
 export function currentRoute(hash = location.hash) {
   const value = hash.replace(/^#\/?/, '');
   return routes.has(value) ? value : 'title';

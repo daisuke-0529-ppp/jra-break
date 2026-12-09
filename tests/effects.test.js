@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {actions} from '../src/data/elections/governor.js';
+import {ACTIONS} from '../src/data/projects/world-racing.js';
+import {chapters,chapterEntries,completedMissions,newlyUnlocked} from '../src/data/story/chapters.js';
+import {chapterContents} from '../src/components/chapters.js';
+import {commandEffect} from '../src/components/effects.js';
+import {currentRoute} from '../src/core/router.js';
+test('all 12 commands have distinct illustrated scenes',()=>{const scenes=[...actions.map(a=>commandEffect('election',a.id)),...ACTIONS.map(a=>commandEffect('project',a.id))];assert.equal(scenes.length,12);assert.equal(new Set(scenes.map(x=>x.art)).size,12);assert.ok(scenes.every(x=>x.art.includes('<svg')));assert.equal(commandEffect('election','unknown'),null);});
+test('chapter order covers all 15 missions exactly',()=>{assert.equal(chapters.length,5);assert.deepEqual(chapters.slice(1).flatMap(c=>Array.from({length:c.to-c.from+1},(_,i)=>i+c.from)),Array.from({length:15},(_,i)=>i+1));});
+test('locked chapter names hidden; correct previous and current status',()=>{const story={route:'mission03'};assert.deepEqual(chapterEntries(story).map(c=>c.status),['clear','current','locked','locked','locked']);const html=chapterContents(story);assert.match(html,/競馬民、権力者になる/);assert.doesNotMatch(html,/敵の力を利用せよ|競馬戦争|満期を迎える/);assert.equal((html.match(/未解放/g)||[]).length,3);});
+test('chapter boundary triggers only on advancing to next chapter',()=>{assert.equal(newlyUnlocked({route:'prologue'},{route:'mission01'}).id,'chapter01');assert.equal(newlyUnlocked({route:'mission01'},{route:'mission02'}),null);assert.equal(newlyUnlocked({route:'mission04'},{route:'mission05'}).id,'chapter02');assert.equal(newlyUnlocked({route:'mission09'},{route:'mission10'}).id,'chapter03');assert.equal(newlyUnlocked({route:'mission14'},{route:'mission15'}).id,'final');assert.equal(newlyUnlocked({route:'mission04'},{route:'mission01'}),null);});
+test('mission completion counts and chapter navigation',()=>{assert.equal(completedMissions(null),0);assert.equal(completedMissions({route:'mission01',mission:{results:[{}]}}),1);assert.equal(completedMissions({route:'mission02',election:{status:'won'}}),2);assert.equal(completedMissions({route:'mission03',project:{phase:'approved'}}),3);assert.equal(completedMissions({route:'mission04'}),3);assert.equal(currentRoute('#/chapters'),'chapters');});

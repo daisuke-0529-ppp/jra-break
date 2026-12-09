@@ -1,5 +1,5 @@
-import {rounds} from '../../../data/minigames/mission01.js?v=0.0.15';
-import {normalizeMission,missionTotal} from '../../../core/mission-progress.js?v=0.0.15';
+import {rounds} from '../../../data/minigames/mission01.js?v=0.0.29';
+import {normalizeMission,missionTotal} from '../../../core/mission-progress.js?v=0.0.29';
 const yen=n=>`${n.toLocaleString('ja-JP')}円`;
 export function mission01Page(state,replayMode=false){
   const mission=normalizeMission(state.story?.mission), done=mission.results.length;

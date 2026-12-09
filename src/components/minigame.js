@@ -1,8 +1,11 @@
-import {rounds} from '../data/minigames/mission01.js?v=0.0.15';
-import {createRound,roundStatus,act,DURATION,insideDrop,teaStrength,teaColor} from '../core/minigame.js?v=0.0.15';
+import {rounds} from '../data/minigames/mission01.js?v=0.0.29';
+import {createRound,roundStatus,act,DURATION,insideDrop,teaStrength,teaColor} from '../core/minigame.js?v=0.0.29';
 const format=n=>n.toLocaleString('ja-JP');
-const pencilArt='<span class="supply-photo-card" aria-hidden="true"><img class="supply-photo pencil-photo" src="./assets/images/mission01-pencil.webp?v=0.0.15" alt=""></span>';
-const sheetArt='<span class="supply-photo-card" aria-hidden="true"><img class="supply-photo sheet-photo" src="./assets/images/mission01-marksheet.webp?v=0.0.15" alt=""></span>';
+// 手のイラストは操作を見せるだけ。入力判定には使用しない。
+const gripHand=`<svg class="grip-hand" viewBox="0 0 82 90" aria-hidden="true"><g fill="#ffd1a0" stroke="#9a623d" stroke-width="2.2" stroke-linejoin="round"><path d="M78 90L51 90 40 75Q20 68 20 52L21 34Q22 28 28 31L34 44 35 15Q35 8 42 9Q48 10 48 17L48 38 52 19Q54 14 59 16Q64 18 62 25L59 44 64 30Q67 26 71 29Q76 32 72 40L67 55Q78 65 76 75Z"/><path d="M47 54Q36 46 25 47Q17 47 17 53Q17 58 25 60L39 68"/><path d="M52 86L77 86" fill="none" stroke="#e8ae78" stroke-width="5"/></g></svg>`;
+const pressHand=`<svg class="press-hand" viewBox="0 0 70 92" aria-hidden="true"><path d="M34 91L26 75Q13 67 11 56L9 43Q9 37 15 37Q20 37 23 45L26 49V12Q26 3 33 3Q40 3 40 12V40Q45 30 51 36Q58 35 59 44Q65 42 66 51L65 71 57 91Z" fill="#ffd1a0" stroke="#9a623d" stroke-width="2.5" stroke-linejoin="round"/><path d="M29 14Q33 11 37 14" stroke="#efb78d" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+const pencilArt='<span class="supply-photo-card" aria-hidden="true"><img class="supply-photo pencil-photo" src="./assets/images/mission01-pencil.webp?v=0.0.29" alt=""></span>';
+const sheetArt='<span class="supply-photo-card" aria-hidden="true"><img class="supply-photo sheet-photo" src="./assets/images/mission01-marksheet.webp?v=0.0.29" alt=""></span>';
 function pencilBoard(){return `<div class="discard-board" id="discard-board"><div class="basket-zone"><b>記入台</b><div class="supply-basket" id="supply-basket">${[0,1,2,3].map((n)=>`<button type="button" class="supply-item ${n%2?'supply-sheet':'supply-pencil'}" aria-label="${n%2?'マークシート':'鉛筆'}をつかむ" data-item="${n%2?'sheet':'pencil'}" disabled>${n%2?sheetArt:pencilArt}</button>`).join('')}</div><small>かごからつかむ</small></div><div class="bin-zone"><b>ゴミ箱</b><div class="trash-target" id="trash-target"><div class="trash-opening"></div><div class="trash-body"><span>ゴミ箱</span><i></i><i></i><i></i></div></div><small>ここにドロップ</small></div><div id="drag-ghost" class="drag-ghost" hidden></div></div><p id="drag-hint" class="machine-hint" role="status">ゴミ箱に入ると +2円</p>`;}
 function teaBoard(){return `<div class="tea-machine" id="tea-machine"><div class="machine-top"><b>無料給茶機</b><span>HOT / COLD</span></div><div class="machine-controls"><button type="button" class="drink-choice water-choice" id="water-choice">水</button><button type="button" class="drink-choice tea-choice" id="tea-choice">お茶</button><button type="button" class="drink-choice strong-choice" id="mini-input" disabled>濃いめ</button></div><div class="machine-display" id="machine-display" role="status">「お茶」を選んでください</div><div class="dispenser"><div class="nozzle"></div><div class="tea-stream" id="tea-stream"></div><div class="tea-cup" id="mini-object"><div class="tea-liquid" id="tea-liquid"></div><span class="cup-rim"></span></div><div class="drip-tray"></div></div><div class="strength-meter"><span>お茶の濃さ（ゲーム内）</span><span class="tea-sample" id="tea-sample" aria-hidden="true"></span><strong id="tea-strength">100%</strong><div class="strength-track"><i id="strength-fill"></i></div></div></div><p class="machine-hint" id="tea-hint">「お茶」を押すと10秒の調整時間が始まります。</p><button type="button" class="menu-button primary" id="tea-next" data-action="mini-next" hidden>結果を見る<span>›</span></button>`;}
 export function miniGamePage(spec,index) {
@@ -45,20 +48,22 @@ export function mountMiniGame(root,spec,onFinish,{clock=()=>performance.now()}={
     if(animated&&!isTea){animated.classList.remove('mini-bump');void animated.offsetWidth;animated.classList.add('mini-bump');}
     feedback.textContent=`+${amount*spec.unit}円`;feedback.classList.add('show');clearTimeout(animationTimer);animationTimer=setTimeout(()=>feedback.classList.remove('show'),220);return true;
   }
+  let handTimer=0;
+  function pressVisual(button){if(!button)return;const old=stage.querySelector('.tap-hand');old?.remove();clearTimeout(handTimer);const r=button.getBoundingClientRect(),b=stage.getBoundingClientRect();const hand=document.createElement('span');hand.className='tap-hand';hand.style.left=`${r.left+r.width/2-b.left}px`;hand.style.top=`${r.top+r.height*.54-b.top}px`;hand.innerHTML=pressHand;stage.append(hand);handTimer=setTimeout(()=>hand.remove(),220);}
   function clearDrag(){if(source)source.classList.remove('held');source=null;pointer=null;if(ghost)ghost.hidden=true;if(target)target.classList.remove('drop-over');}
   if(isDrag){
     const moveGhost=e=>{const r=board.getBoundingClientRect();ghost.style.left=`${e.clientX-r.left}px`;ghost.style.top=`${e.clientY-r.top}px`;target.classList.toggle('drop-over',insideDrop(e.clientX,e.clientY,target.getBoundingClientRect()));};
-    items.forEach(el=>{listen(el,'pointerdown',e=>{if(!playing()||pointer!==null||e.button!==0)return;e.preventDefault();source=el;pointer=e.pointerId;ghost.innerHTML=el.innerHTML;ghost.hidden=false;el.classList.add('held');moveGhost(e);try{el.setPointerCapture(pointer);}catch{}});
+    items.forEach(el=>{listen(el,'pointerdown',e=>{if(!playing()||pointer!==null||e.button!==0)return;e.preventDefault();source=el;pointer=e.pointerId;ghost.innerHTML=el.innerHTML+gripHand;ghost.hidden=false;el.classList.add('held');moveGhost(e);try{el.setPointerCapture(pointer);}catch{}});
       listen(el,'pointermove',e=>{if(e.pointerId===pointer)moveGhost(e);});
       listen(el,'pointerup',e=>{if(e.pointerId!==pointer)return;const success=insideDrop(e.clientX,e.clientY,target.getBoundingClientRect())&&hit('drag');get('drag-hint').textContent=success?'投入成功！ +2円':'ゴミ箱の中で指を離そう';clearDrag();});
       for(const type of ['pointercancel','lostpointercapture'])listen(el,type,e=>{if(e.pointerId===pointer)clearDrag();});
     });
   }else if(isTea){
-    listen(get('water-choice'),'click',()=>{if(!round)get('machine-display').textContent='今回は「お茶」を選んでね';});
-    listen(get('tea-choice'),'click',()=>{if(round||disposed||ended)return;round=createRound(spec,clock(),DURATION,0);get('tea-choice').disabled=true;get('water-choice').disabled=true;get('machine-display').textContent='濃さを調整中…';get('tea-hint').textContent='10秒以内に「濃いめ」を押そう！';draw(roundStatus(round,clock()));tick();});
-    listen(input,'click',()=>hit('tap'));
+    listen(get('water-choice'),'click',()=>{if(!round){pressVisual(get('water-choice'));get('machine-display').textContent='今回は「お茶」を選んでね';}});
+    listen(get('tea-choice'),'click',()=>{if(round||disposed||ended)return;pressVisual(get('tea-choice'));round=createRound(spec,clock(),DURATION,0);get('tea-choice').disabled=true;get('water-choice').disabled=true;get('machine-display').textContent='濃さを調整中…';get('tea-hint').textContent='10秒以内に「濃いめ」を押そう！';draw(roundStatus(round,clock()));tick();});
+    listen(input,'click',()=>{if(hit('tap'))pressVisual(input);});
   }
-  function dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(frame);clearTimeout(animationTimer);feedback.classList.remove('show');clearDrag();listeners.forEach(fn=>fn());}
+  function dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(frame);clearTimeout(animationTimer);clearTimeout(handTimer);stage.querySelector('.tap-hand')?.remove();feedback.classList.remove('show');clearDrag();listeners.forEach(fn=>fn());}
   function tick(){if(disposed||ended||!round)return;const status=roundStatus(round,clock());draw(status);if(status.phase==='finished'){ended=true;clearDrag();if(isTea){get('machine-display').textContent='できあがり！';get('tea-hint').textContent=`完成したお茶：濃さ ${format(teaStrength(round.actions))}% ／ 架空の損害額 ${format(status.score)}円`;get('tea-next').hidden=false;const cancel=root.querySelector('[data-action="mini-cancel"]');if(cancel)cancel.hidden=true;get('tea-next').focus({preventScroll:true});dispose();onFinish(round.actions,true);}else{dispose();onFinish(round.actions);}return;}frame=requestAnimationFrame(tick);}
   stage.dataset.phase=phase;if(round)tick();return {dispose};
 }
