@@ -1,9 +1,10 @@
 import {rounds} from '../data/minigames/mission01.js';
 import {MAX_ACTIONS} from './minigame.js';
 export function normalizeMission(value) {
-  if (!value || typeof value !== 'object' || !Array.isArray(value.results) || value.results.length>rounds.length) return {results:[]};
+  if (!value || typeof value !== 'object' || !Array.isArray(value.results)) return {results:[]};
+  // 旧版の3ゲームセーブは先頭2件のみ引き継ぐ。
   const results=[];
-  for (const [i,r] of value.results.entries()) {
+  for (const [i,r] of value.results.slice(0,rounds.length).entries()) {
     const spec=rounds[i];
     if (!r || r.id!==spec.id || !Number.isSafeInteger(r.actions) || r.actions<0 || r.actions>MAX_ACTIONS) break;
     results.push({id:spec.id,actions:r.actions,score:r.actions*spec.unit});

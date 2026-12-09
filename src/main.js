@@ -10,22 +10,26 @@ import { settingsPage } from './pages/settings.js';
 import { counterPage } from './pages/counter.js';
 import { prologuePage } from './chapters/prologue/page.js';
 import { mission01Page } from './chapters/chapter01/mission01/page.js';
-const VERSION = '0.0.9';
+import { mission02Page } from './chapters/chapter01/mission02/page.js';
+const VERSION = '0.0.11';
 let novelView = null;
 let miniView = null;
 const state = createState();
 const app = document.getElementById('app');
-const pages = { title: titlePage, settings: settingsPage, counter: counterPage, prologue: prologuePage, mission01: mission01Page };
-const titles = { title: 'タイトル', settings: '設定', counter: '開発基盤テスト', prologue: '序章 俺の金を返せ', mission01: 'MISSION 01' };
+const pages = { title: titlePage, settings: settingsPage, counter: counterPage, prologue: prologuePage, mission01: mission01Page, 'mission01-after': prologuePage, mission02: mission02Page };
+const titles = { title: 'タイトル', settings: '設定', counter: '開発基盤テスト', prologue: '序章 俺の金を返せ', mission01: 'MISSION 01', 'mission01-after': '個人の力の限界', mission02: 'MISSION 02' };
 function applySettings() { document.documentElement.classList.toggle('large-text', state.settings.largeText); }
 function render(route) {
   novelView?.dispose(); novelView = null;
   miniView?.dispose(); miniView = null;
-  if (route === 'prologue' && !state.story) { navigate('title', true); route = 'title'; }
-  if (route === 'mission01' && (!state.story?.completed || state.story.route !== 'mission01')) { navigate('title', true); route = 'title'; }
+  const storyRoutes = ['prologue','mission01','mission01-after','mission02'];
+  if (storyRoutes.includes(route) && state.story?.route !== route) {
+    const target = state.story?.route || 'title';
+    navigate(target, true); route = target;
+  }
   applySettings();
   app.innerHTML = layout(pages[route](state), VERSION);
-  if (route === 'prologue') novelView = mountNovel(app, state.story);
+  if (route === 'prologue' || route === 'mission01-after') novelView = mountNovel(app, state.story);
   document.title = `打倒JRA | ${titles[route]}`;
   document.getElementById('main-content').focus({ preventScroll: true });
   window.scrollTo(0, 0);
@@ -40,13 +44,19 @@ app.addEventListener('click', event => {
     case 'continue': if (state.story) navigate(state.story.route); break;
     case 'novel-next':
       if (!state.story || state.story.completed || !novelView) break;
-      if (!novelView.revealIfTyping()) { state.advanceNovel(); render('prologue'); }
+      if (!novelView.revealIfTyping()) { state.advanceNovel(); render(state.story.route); }
       break;
     case 'novel-skip':
-      if (state.story && !state.story.completed && window.confirm('このストーリーを最後までスキップしますか？')) { state.skipNovel(); render('prologue'); }
+      if (state.story && !state.story.completed && window.confirm('このストーリーを最後までスキップしますか？')) { state.skipNovel(); render(state.story.route); }
       break;
     case 'mission-enter':
       if (state.enterMission()) navigate('mission01');
+      break;
+    case 'mission-aftermath':
+      if (state.enterAftermath()) navigate('mission01-after');
+      break;
+    case 'mission02-enter':
+      if (state.enterMission02()) navigate('mission02');
       break;
     case 'mini-start': {
       if (miniView || state.story?.route !== 'mission01') break;
@@ -56,9 +66,12 @@ app.addEventListener('click', event => {
       app.innerHTML=layout(miniGamePage(spec,index),VERSION);
       document.getElementById('main-content').focus({preventScroll:true});
       window.scrollTo(0,0);
-      miniView=mountMiniGame(app,spec,actions=>{state.recordRound(spec.id,actions);render('mission01');});
+      miniView=mountMiniGame(app,spec,(actions,holdResult=false)=>{state.recordRound(spec.id,actions);if(!holdResult)render('mission01');});
       break;
     }
+    case 'mini-next':
+      if (miniView) render('mission01');
+      break;
     case 'mini-cancel':
       if (miniView && window.confirm('このミニゲームを中断しますか？ 完了済みの結果は残ります。')) render('mission01');
       break;

@@ -24,7 +24,6 @@
 .mini-time-note {font-weight:800; color:#174778;}
 .theme-pencil {background:#fff0ce;}
 .theme-tea {background:#e1f3fc;}
-.theme-paper {background:#f0eaff;}
 .mini-subtotal {text-align:center;}
 .mini-fiction {font-size:.75rem!important;color:var(--muted);text-align:center;}
 .mini-game h1 {font-size:clamp(20px,6vw,30px);margin:4px 0 10px;line-height:1.4;}
@@ -42,12 +41,10 @@
 .mini-object {font-size:clamp(60px,23vw,104px);line-height:1.3;display:grid;place-items:center;min-height:110px;}
 .mini-bump {animation:mini-bump .16s ease-out;}
 @keyframes mini-bump {0%{transform:scale(.83) rotate(-7deg)}65%{transform:scale(1.13) rotate(4deg)}100%{transform:none}}
-.mini-hit,.mini-swipe {width:min(100%,300px);min-height:76px;padding:12px;display:grid;place-content:center;gap:4px;text-align:center;font-size:1.3rem;font-weight:900;color:white;background:#c74b25;border:2px solid #96391e;border-bottom-width:5px;border-radius:12px;touch-action:manipulation;cursor:pointer;}
+.mini-hit {width:min(100%,300px);min-height:76px;padding:12px;display:grid;place-content:center;gap:4px;text-align:center;font-size:1.3rem;font-weight:900;color:white;background:#c74b25;border:2px solid #96391e;border-bottom-width:5px;border-radius:12px;touch-action:manipulation;cursor:pointer;}
 .mini-hit:active {transform:translateY(2px);border-bottom-width:3px;}
 .mini-hit:disabled,.mini-key:disabled {opacity:.65;}
 .theme-tea .mini-hit {background:#2467b5;border-color:#174778;}
-.mini-swipe {min-height:94px;background:#7758bc;border-color:#543a92;touch-action:none;cursor:ns-resize;}
-.mini-swipe span {font-size:1.7rem;line-height:1;}
 .mini-key {margin-top:8px;background:white;color:#543a92;border:1px solid #b6a4da;border-radius:6px;padding:7px 10px;font-size:.8rem;min-height:40px;}
 .mini-countdown {position:absolute;z-index:2;inset:0;display:grid;place-content:center;background:#21334bda;color:#fff;font-size:6rem;font-weight:900;text-shadow:3px 3px #c74b25;pointer-events:none;}
 .mini-countdown[hidden] {display:none;}
@@ -66,6 +63,18 @@
 .mini-dialogue {border-left:4px solid #2467b5;background:#f4f7fb;padding:10px 12px;margin:14px 0;line-break:strict;word-break:normal;}
 .mini-dialogue p {margin:4px 0;}
 @media (prefers-reduced-motion:reduce) {.mini-bump{animation:none;}.mini-hit:active{transform:none;}}
-.mini-swipe {position:relative;min-height:184px;margin-top:8px;background:#6949af;}
-.mini-swipe .mini-object {font-size:4.4rem;min-height:92px;}
 .mini-feedback {z-index:1;}
+/* 0.0.10: 画面上の架空の小物を動かす操作と給茶機の演出。 */
+.mini-game [hidden]{display:none!important}
+.discard-board {position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:16px;width:100%;max-width:390px;margin:18px auto 4px;padding:9px 4px;touch-action:none;}
+.basket-zone,.bin-zone{text-align:center;min-width:0;}.discard-board b{display:block;font-size:.9rem;}.discard-board small{display:block;font-size:.72rem;white-space:normal;line-height:1.4;margin-top:7px;}
+.supply-basket{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:repeating-linear-gradient(90deg,#e0b97a 0 8px,#f7dda8 8px 16px);border:4px solid #95632f;border-top:9px solid #b98447;border-radius:8px 8px 18px 18px;padding:7px;min-height:135px;}
+.supply-item{display:grid;place-items:center;min-width:0;min-height:52px;padding:0;border:0;background:#fff7df;border-radius:6px;cursor:grab;touch-action:none;}.supply-item:active{cursor:grabbing;}.supply-item.held{opacity:.35;}.supply-item:disabled{opacity:.65;}
+.pencil-art{display:block;width:12px;height:44px;background:linear-gradient(90deg,#f6a13c 0 30%,#ffd579 30% 68%,#e1892d 68%);border:1px solid #a96729;position:relative;transform:rotate(22deg);border-radius:2px;margin-bottom:5px;}.pencil-art::after{content:'';position:absolute;bottom:-9px;left:-1px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid #c99964;}.pencil-art i{position:absolute;bottom:-9px;left:4px;width:3px;height:4px;background:#25394b;clip-path:polygon(0 0,100% 0,50% 100%);z-index:1;}
+.sheet-art{display:grid;gap:3px;width:36px;height:46px;background:white;border:1px solid #bcc6d3;border-top:5px solid #ed8557;padding:5px 4px;transform:rotate(-8deg);box-shadow:1px 2px 0 #c3b8a9;}.sheet-art i{height:4px;background:repeating-linear-gradient(90deg,#db7751 0 3px,transparent 3px 6px);}
+.trash-target{height:135px;position:relative;margin:0 auto;width:min(100%,125px);transition:filter .12s;}.trash-opening{height:23px;border:5px solid #6a8c9b;background:#334d5d;border-radius:50%;position:absolute;top:2px;left:0;right:0;z-index:2;}.trash-body{position:absolute;top:12px;bottom:0;left:7px;right:7px;background:linear-gradient(90deg,#9db9c7,#d9e8ee 48%,#91acba);border:3px solid #6a8c9b;border-radius:8px 8px 23px 23px;display:flex;justify-content:center;align-items:center;gap:10px;}.trash-body span{position:absolute;top:28px;background:white;padding:1px 5px;border-radius:3px;font-size:.7rem;font-weight:800;}.trash-body i{width:3px;height:34px;background:#7492a1;margin-top:48px;border-radius:3px;}.trash-target.drop-over{filter:drop-shadow(0 0 7px #e67a1e);}.trash-target.drop-over .trash-opening{background:#ffca53;}.drag-ghost{position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,-50%) scale(1.12);filter:drop-shadow(3px 5px 3px #0004);}
+.tea-machine{width:100%;max-width:350px;background:#f8fbfd;border:3px solid #9cabb9;border-radius:13px;padding:10px;box-shadow:0 5px 0 #b8cad5;margin:12px auto 6px;}.machine-top{display:flex;align-items:center;justify-content:space-between;gap:5px;background:#174778;color:white;border-radius:5px;padding:5px 9px;}.machine-top b{font-size:1.05rem;}.machine-top span{font-size:.65rem;}.machine-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0;}.drink-choice{border:2px solid #7b99af;border-bottom-width:4px;border-radius:8px;min-height:52px;line-height:1.2;padding:5px;font-weight:900;color:#174778;background:#e4f4ff;cursor:pointer;touch-action:manipulation;}.tea-choice{background:#fff2bd;color:#70440d;border-color:#ce9a38;}.strong-choice{background:#ed8c36;color:#fff;border-color:#a64c16;}.drink-choice:disabled{opacity:.48;}.drink-choice:active:not(:disabled){transform:translateY(2px);border-bottom-width:2px;}.machine-display{background:#263d50;color:#fff6b2;text-align:center;padding:5px;font-size:.78rem;min-height:32px;border-radius:4px;}.dispenser{position:relative;height:150px;background:linear-gradient(110deg,#bacad6,#e2eaf0);margin:9px 13px;border:2px solid #8c9eab;border-radius:7px;overflow:hidden;}.nozzle{position:absolute;top:0;left:calc(50% - 16px);width:32px;height:25px;background:#627786;border-radius:0 0 5px 5px;z-index:2;}.tea-stream{position:absolute;top:24px;left:calc(50% - 3px);width:6px;height:74px;opacity:0;background:#d7ab57;transform-origin:top;}.tea-cup{position:absolute;bottom:13px;left:calc(50% - 39px);width:78px;height:83px;overflow:hidden;background:#fff;border:2px solid #9babb8;clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);border-radius:0 0 12px 12px;}.tea-liquid{position:absolute;bottom:0;left:0;right:0;height:0;background:#e1c26a;transition:background-color .12s;}.cup-rim{position:absolute;left:0;right:0;top:0;border-top:5px solid #c8d6dd;}.drip-tray{position:absolute;bottom:0;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,#6e818e 0 5px,#aec1cc 5px 10px);}.strength-meter{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:.78rem;gap:3px;}.strength-meter strong{font-size:1.25rem;color:#92511c;}.strength-track{width:100%;height:9px;border-radius:10px;overflow:hidden;background:#e7d7be;}.strength-track i{display:block;height:100%;width:10%;background:linear-gradient(90deg,#edc46d,#885021);transition:width .12s;}.machine-hint{font-size:.78rem;text-align:center;margin:6px 0;min-height:1.7em;font-weight:700;}.theme-tea[data-phase=finished] .tea-liquid{height:84%;animation:tea-fill .7s ease-out both;}.theme-tea[data-phase=finished] .tea-stream{animation:tea-pour .7s linear both;}.theme-tea .menu-button{margin-top:7px;}.theme-tea .mini-feedback{top:48%;right:6%;}
+@keyframes tea-fill{from{height:0}to{height:84%}}@keyframes tea-pour{0%{opacity:1;transform:scaleY(.2)}15%,85%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.tea-liquid,.tea-stream,.strength-track i{animation:none!important;transition:none!important;}}
+
+.mini-stage-caption {text-wrap:balance;line-break:strict;}

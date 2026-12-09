@@ -1,39 +1,56 @@
-import {createRound,roundStatus,act,swipeSteps,DURATION} from '../core/minigame.js';
+import {rounds} from '../data/minigames/mission01.js';
+import {createRound,roundStatus,act,DURATION,insideDrop,teaStrength} from '../core/minigame.js';
 const format=n=>n.toLocaleString('ja-JP');
+const pencilArt='<span class="pencil-art" aria-hidden="true"><i></i></span>';
+const sheetArt='<span class="sheet-art" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+function pencilBoard(){return `<div class="discard-board" id="discard-board"><div class="basket-zone"><b>記入台</b><div class="supply-basket" id="supply-basket">${[0,1,2,3].map((n)=>`<button type="button" class="supply-item ${n%2?'supply-sheet':'supply-pencil'}" aria-label="${n%2?'マークシート':'鉛筆'}をつかむ" data-item="${n%2?'sheet':'pencil'}" disabled>${n%2?sheetArt:pencilArt}</button>`).join('')}</div><small>かごからつかむ</small></div><div class="bin-zone"><b>ゴミ箱</b><div class="trash-target" id="trash-target"><div class="trash-opening"></div><div class="trash-body"><span>ゴミ箱</span><i></i><i></i><i></i></div></div><small>ここにドロップ</small></div><div id="drag-ghost" class="drag-ghost" hidden></div></div><p id="drag-hint" class="machine-hint" role="status">ゴミ箱に入ると +2円</p><button id="mini-key" type="button" class="mini-key" disabled>代替操作：1個入れる</button>`;}
+function teaBoard(){return `<div class="tea-machine" id="tea-machine"><div class="machine-top"><b>無料給茶機</b><span>HOT / COLD</span></div><div class="machine-controls"><button type="button" class="drink-choice water-choice" id="water-choice">水</button><button type="button" class="drink-choice tea-choice" id="tea-choice">お茶</button><button type="button" class="drink-choice strong-choice" id="mini-input" disabled>濃いめ</button></div><div class="machine-display" id="machine-display" role="status">「お茶」を選んでください</div><div class="dispenser"><div class="nozzle"></div><div class="tea-stream" id="tea-stream"></div><div class="tea-cup" id="mini-object"><div class="tea-liquid" id="tea-liquid"></div><span class="cup-rim"></span></div><div class="drip-tray"></div></div><div class="strength-meter"><span>お茶の濃さ（ゲーム内）</span><strong id="tea-strength">100%</strong><div class="strength-track"><i id="strength-fill"></i></div></div></div><p class="machine-hint" id="tea-hint">「お茶」を押すと10秒の調整時間が始まります。</p><button type="button" class="menu-button primary" id="tea-next" data-action="mini-next" hidden>結果を見る<span>›</span></button>`;}
 export function miniGamePage(spec,index) {
-  return `<section class="mission-page mini-game"><p class="section-label">MISSION 01　ミニゲーム ${index+1}/3</p><h1>${spec.title}</h1><div class="mini-hud"><div><span>残り時間</span><strong id="mini-time">10.0<small>秒</small></strong></div><div><span>損害額（架空）</span><strong id="mini-score">0円</strong></div></div><div class="mini-track timer-track"><i id="mini-bar"></i></div><div class="mini-stage theme-${spec.theme}" id="mini-stage"><div class="mini-stage-caption">${spec.instruction}</div><div id="mini-countdown" class="mini-countdown" role="status">3</div>${spec.mode==='tap'?`<div class="mini-object" id="mini-object" aria-hidden="true">${spec.icon}</div>`:''}<div id="mini-feedback" class="mini-feedback" aria-hidden="true"></div>${spec.mode==='tap'?`<button id="mini-input" type="button" class="mini-hit" disabled>${spec.button}</button>`:`<div id="mini-input" class="mini-swipe" role="group" aria-label="上下にスワイプする領域"><div class="mini-object" id="mini-object" aria-hidden="true">${spec.icon}</div><span>↕</span> ${spec.button}</div><button type="button" id="mini-key" class="mini-key" disabled>代替操作：ボタンを押す</button>`}</div><p class="mini-actions">${spec.mode==='tap'?'タップ':'スワイプ'}回数：<strong id="mini-actions">0</strong></p><button type="button" class="menu-button secondary compact" data-action="mini-cancel">中断して戻る<span>›</span></button><p class="mini-fiction">途中で閉じた場合、このゲームのみ最初から。完了済みの結果は残ります。</p></section>`;
+  const board=spec.mode==='drag'?pencilBoard():teaBoard();
+  const actionLabel=spec.mode==='drag'?'投入':'濃いめボタン';
+  return `<section class="mission-page mini-game"><p class="section-label">MISSION 01　ミニゲーム ${index+1}/${rounds.length}</p><h1>${spec.title}</h1><div class="mini-hud"><div><span>残り時間</span><strong id="mini-time">10.0<small>秒</small></strong></div><div><span>損害額（架空）</span><strong id="mini-score">0円</strong></div></div><div class="mini-track timer-track"><i id="mini-bar"></i></div><div class="mini-stage theme-${spec.theme}" id="mini-stage"><div class="mini-stage-caption">${spec.instruction}</div><div id="mini-countdown" class="mini-countdown" role="status" ${spec.id==='tea'?'hidden':''}>3</div>${board}<div id="mini-feedback" class="mini-feedback" aria-hidden="true"></div></div><p class="mini-actions">${actionLabel}回数：<strong id="mini-actions">0</strong></p><button type="button" class="menu-button secondary compact" data-action="mini-cancel">中断して戻る<span>›</span></button><p class="mini-fiction">途中で閉じた場合、このゲームのみ最初から。完了済みの結果は残ります。</p></section>`;
 }
 export function mountMiniGame(root,spec,onFinish,{clock=()=>performance.now()}={}) {
-  const round=createRound(spec,clock());
+  const isTea=spec.id==='tea', isDrag=spec.mode==='drag';
+  let round=isTea?null:createRound(spec,clock());
   const get=id=>root.querySelector('#'+id);
   const input=get('mini-input'), stage=get('mini-stage'), object=get('mini-object'), key=get('mini-key');
   const countdown=get('mini-countdown'), time=get('mini-time'), score=get('mini-score'), actions=get('mini-actions'), bar=get('mini-bar'), feedback=get('mini-feedback');
-  let disposed=false, ended=false, pointer=null, anchor=0, frame=0, animationTimer=0, phase='countdown';
+  const items=[...root.querySelectorAll('.supply-item')], board=get('discard-board'), target=get('trash-target'), ghost=get('drag-ghost');
+  let disposed=false, ended=false, pointer=null, frame=0, animationTimer=0, phase=isTea?'ready':'countdown', source=null;
   const listeners=[];
-  const listen=(element,type,handler)=>{element.addEventListener(type,handler);listeners.push(()=>element.removeEventListener(type,handler));};
+  const listen=(element,type,handler)=>{if(!element)return;element.addEventListener(type,handler);listeners.push(()=>element.removeEventListener(type,handler));};
+  const playing=()=>round&&!ended&&!disposed&&roundStatus(round,clock()).phase==='playing';
   function draw(status){
     time.innerHTML=`${(Math.ceil(status.remaining/100)/10).toFixed(1)}<small>秒</small>`;
     score.textContent=`${format(status.score)}円`;actions.textContent=format(status.actions);
     bar.style.width=`${status.remaining/DURATION*100}%`;
-    if(status.phase!==phase){phase=status.phase;stage.dataset.phase=phase; if(spec.mode==='tap')input.disabled=phase!=='playing'; if(key)key.disabled=phase!=='playing';}
-    countdown.hidden=status.phase!=='countdown';
-    if(!countdown.hidden)countdown.textContent=String(status.countdown);
+    if(status.phase!==phase){phase=status.phase;stage.dataset.phase=phase;if(spec.mode==='tap')input.disabled=phase!=='playing';if(key)key.disabled=phase!=='playing';items.forEach(el=>el.disabled=phase!=='playing');}
+    countdown.hidden=status.phase!=='countdown';if(!countdown.hidden)countdown.textContent=String(status.countdown);
+    if(isTea){const strength=teaStrength(status.actions);get('tea-strength').textContent=`${format(strength)}%`;const shade=Math.min(1,status.actions/60);get('tea-liquid').style.backgroundColor=`hsl(${47-14*shade} ${68-13*shade}% ${72-47*shade}%)`;get('tea-stream').style.backgroundColor=`hsl(${47-14*shade} 65% ${65-40*shade}%)`;get('strength-fill').style.width=`${Math.min(100,10+status.actions*1.5)}%`;}
   }
   function hit(mode,amount=1){
-    if(disposed||ended||!act(round,clock(),mode,amount))return;
+    if(disposed||ended||!round||!act(round,clock(),mode,amount))return false;
     draw(roundStatus(round,clock()));
-    object.classList.remove('mini-bump'); void object.offsetWidth; object.classList.add('mini-bump');
-    feedback.textContent=`+${amount*spec.unit}円`;feedback.classList.add('show');clearTimeout(animationTimer);animationTimer=setTimeout(()=>feedback.classList.remove('show'),220);
+    const animated=isDrag?target:object;
+    if(animated&&!isTea){animated.classList.remove('mini-bump');void animated.offsetWidth;animated.classList.add('mini-bump');}
+    feedback.textContent=`+${amount*spec.unit}円`;feedback.classList.add('show');clearTimeout(animationTimer);animationTimer=setTimeout(()=>feedback.classList.remove('show'),220);return true;
   }
-  if(spec.mode==='tap')listen(input,'click',()=>hit('tap'));
-  else {
-    listen(input,'pointerdown',e=>{if(pointer!==null||roundStatus(round,clock()).phase!=='playing'||e.button!==0)return;pointer=e.pointerId;anchor=e.clientY;try{input.setPointerCapture(pointer);}catch{};});
-    listen(input,'pointermove',e=>{if(e.pointerId!==pointer)return;const next=swipeSteps(anchor,e.clientY);anchor=next.anchor;if(next.steps)hit('swipe',next.steps);});
-    const release=e=>{if(e.pointerId===pointer)pointer=null;};
-    for(const name of ['pointerup','pointercancel','lostpointercapture'])listen(input,name,release);
-    listen(key,'click',()=>hit('swipe'));
+  function clearDrag(){if(source)source.classList.remove('held');source=null;pointer=null;if(ghost)ghost.hidden=true;if(target)target.classList.remove('drop-over');}
+  if(isDrag){
+    const moveGhost=e=>{const r=board.getBoundingClientRect();ghost.style.left=`${e.clientX-r.left}px`;ghost.style.top=`${e.clientY-r.top}px`;target.classList.toggle('drop-over',insideDrop(e.clientX,e.clientY,target.getBoundingClientRect()));};
+    items.forEach(el=>{listen(el,'pointerdown',e=>{if(!playing()||pointer!==null||e.button!==0)return;e.preventDefault();source=el;pointer=e.pointerId;ghost.innerHTML=el.innerHTML;ghost.hidden=false;el.classList.add('held');moveGhost(e);try{el.setPointerCapture(pointer);}catch{}});
+      listen(el,'pointermove',e=>{if(e.pointerId===pointer)moveGhost(e);});
+      listen(el,'pointerup',e=>{if(e.pointerId!==pointer)return;const success=insideDrop(e.clientX,e.clientY,target.getBoundingClientRect())&&hit('drag');get('drag-hint').textContent=success?'投入成功！ +2円':'ゴミ箱の中で指を離そう';clearDrag();});
+      for(const type of ['pointercancel','lostpointercapture'])listen(el,type,e=>{if(e.pointerId===pointer)clearDrag();});
+    });
+    listen(key,'click',()=>{if(hit('drag'))get('drag-hint').textContent='投入成功！ +2円';});
+  }else if(isTea){
+    listen(get('water-choice'),'click',()=>{if(!round)get('machine-display').textContent='今回は「お茶」を選んでね';});
+    listen(get('tea-choice'),'click',()=>{if(round||disposed||ended)return;round=createRound(spec,clock(),DURATION,0);get('tea-choice').disabled=true;get('water-choice').disabled=true;get('machine-display').textContent='濃さを調整中…';get('tea-hint').textContent='10秒以内に「濃いめ」を押そう！';draw(roundStatus(round,clock()));tick();});
+    listen(input,'click',()=>hit('tap'));
   }
-  function dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(frame);clearTimeout(animationTimer);listeners.forEach(fn=>fn());}
-  function tick(){if(disposed||ended)return;const status=roundStatus(round,clock());draw(status);if(status.phase==='finished'){ended=true;dispose();onFinish(round.actions);return;}frame=requestAnimationFrame(tick);}
-  tick();return {dispose};
+  function dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(frame);clearTimeout(animationTimer);clearDrag();listeners.forEach(fn=>fn());}
+  function tick(){if(disposed||ended||!round)return;const status=roundStatus(round,clock());draw(status);if(status.phase==='finished'){ended=true;clearDrag();if(isTea){get('machine-display').textContent='できあがり！';get('tea-hint').textContent=`完成したお茶：濃さ ${format(teaStrength(round.actions))}% ／ 架空の損害額 ${format(status.score)}円`;get('tea-next').hidden=false;const cancel=root.querySelector('[data-action="mini-cancel"]');if(cancel)cancel.hidden=true;get('tea-next').focus({preventScroll:true});dispose();onFinish(round.actions,true);}else{dispose();onFinish(round.actions);}return;}frame=requestAnimationFrame(tick);}
+  stage.dataset.phase=phase;if(round)tick();return {dispose};
 }

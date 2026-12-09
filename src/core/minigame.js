@@ -4,7 +4,7 @@ export const COUNTDOWN = 3000;
 export const SWIPE_DISTANCE = 36;
 export const MAX_ACTIONS = 10000;
 export function createRound({unit, mode}, startTime, duration = DURATION, countdown = COUNTDOWN) {
-  if (!Number.isSafeInteger(unit) || unit <= 0 || !['tap','swipe'].includes(mode) || !Number.isFinite(startTime) || !Number.isFinite(duration) || duration <= 0 || !Number.isFinite(countdown) || countdown < 0) throw Error('Invalid round');
+  if (!Number.isSafeInteger(unit) || unit <= 0 || !['tap','swipe','drag'].includes(mode) || !Number.isFinite(startTime) || !Number.isFinite(duration) || duration <= 0 || !Number.isFinite(countdown) || countdown < 0) throw Error('Invalid round');
   return { unit, mode, begins: startTime + countdown, ends: startTime + countdown + duration, actions: 0 };
 }
 export function roundStatus(round, now) {
@@ -23,4 +23,13 @@ export function swipeSteps(anchor,y) {
   const delta=y-anchor;
   const steps=Math.floor(Math.abs(delta)/SWIPE_DISTANCE);
   return {steps,anchor:anchor+Math.sign(delta)*steps*SWIPE_DISTANCE};
+}
+
+// 純粋関数：ドロップ位置とゲーム内の濃さ（実際の茶葉量ではない）。
+export function insideDrop(x,y,rect) {
+  return Number.isFinite(x) && Number.isFinite(y) && x>=rect.left && x<=rect.right && y>=rect.top && y<=rect.bottom;
+}
+export function teaStrength(actions) {
+  const n=Number.isSafeInteger(actions)&&actions>=0?actions:0;
+  return 100+Math.min(n,MAX_ACTIONS)*5;
 }

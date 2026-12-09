@@ -1,4 +1,5 @@
-import { normalizeMission } from './mission-progress.js';
+import { rounds } from '../data/minigames/mission01.js';
+import { normalizeMission, missionTotal } from './mission-progress.js';
 // DOMやlocalStorageに依存しないノベル進行処理。
 import { getScenario } from '../data/scenarios/index.js';
 export function initialStory(scenarioId = 'prologue') {
@@ -13,15 +14,22 @@ export function normalizeStory(value) {
   const scenario = getScenario(value.scenarioId);
   if (!scenario || typeof value.completed !== 'boolean') return null;
   const missionRoute = scenario.id === 'prologue' && value.completed && value.route === 'mission01';
-  if (value.route !== scenario.route && !missionRoute) return null;
+  const aftermath = scenario.id === 'mission01-after';
+  const nextMissionRoute = aftermath && value.completed && value.route === 'mission02';
+  if (value.route !== scenario.route && !missionRoute && !nextMissionRoute) return null;
   const index = scenario.scenes.findIndex(s => s.id === value.sceneId);
   if (index < 0 || (value.completed && index !== scenario.scenes.length - 1)) return null;
-  return { version: 1, route: missionRoute ? 'mission01' : scenario.route, scenarioId: scenario.id, sceneId: value.sceneId, completed: value.completed, ...(missionRoute && value.mission ? {mission:normalizeMission(value.mission)} : {}) };
+  const mission = normalizeMission(value.mission);
+  if (aftermath && mission.results.length !== rounds.length) return null;
+  return { version: 1, route: nextMissionRoute ? 'mission02' : missionRoute ? 'mission01' : scenario.route, scenarioId: scenario.id, sceneId: value.sceneId, completed: value.completed, ...((missionRoute && value.mission) || aftermath ? {mission} : {}) };
 }
 export function storyPosition(story) {
   const scenario = getScenario(story.scenarioId);
   const index = scenario.scenes.findIndex(s => s.id === story.sceneId);
-  return { scenario, scene: scenario.scenes[index], index, total: scenario.scenes.length };
+  const raw = scenario.scenes[index];
+  const format = text => text.replaceAll('{{total}}', missionTotal(story.mission).toLocaleString('ja-JP'));
+  const scene = scenario.id === 'mission01-after' ? {...raw, text:format(raw.text), visual:raw.visual ? {...raw.visual,label:format(raw.visual.label)} : undefined} : raw;
+  return { scenario, scene, index, total: scenario.scenes.length };
 }
 export function advanceStory(story) {
   if (story.completed) return story;

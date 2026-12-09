@@ -1,5 +1,6 @@
-import { appendResult } from './mission-progress.js';
-import { normalizeStory, advanceStory, finishStory } from './novel.js';
+import { rounds } from '../data/minigames/mission01.js';
+import { appendResult, normalizeMission } from './mission-progress.js';
+import { initialStory, normalizeStory, advanceStory, finishStory } from './novel.js';
 import { read, write, COUNTER_KEY, STORY_KEY, SETTINGS_KEY, isCount, isStory, isSettings, newStory } from './save.js';
 export function createState(storage) {
   const counter = read(COUNTER_KEY, isCount, 0, storage);
@@ -39,6 +40,21 @@ export function createState(storage) {
       const mission = appendResult(this.story.mission,id,actions);
       if (!mission) return false;
       this.story = {...this.story, mission};
+      this.errors.story = !write(STORY_KEY,this.story,storage);
+      return true;
+    },
+    enterAftermath() {
+      if (this.story?.route !== 'mission01' || !this.story.completed) return false;
+      const mission = normalizeMission(this.story.mission);
+      if (mission.results.length !== rounds.length) return false;
+      this.story = {...initialStory('mission01-after'), mission};
+      this.errors.story = !write(STORY_KEY,this.story,storage);
+      return true;
+    },
+    enterMission02() {
+      if (this.story?.route !== 'mission01-after' || !this.story.completed || this.story.scenarioId !== 'mission01-after') return false;
+      if (normalizeMission(this.story.mission).results.length !== rounds.length) return false;
+      this.story = {...this.story, route:'mission02'};
       this.errors.story = !write(STORY_KEY,this.story,storage);
       return true;
     },
