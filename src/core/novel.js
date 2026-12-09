@@ -1,7 +1,8 @@
-import { rounds } from '../data/minigames/mission01.js?v=0.0.13';
-import { normalizeMission, missionTotal } from './mission-progress.js?v=0.0.13';
+import {normalizeElection} from './election.js?v=0.0.14';
+import { rounds } from '../data/minigames/mission01.js?v=0.0.14';
+import { normalizeMission, missionTotal } from './mission-progress.js?v=0.0.14';
 // DOMやlocalStorageに依存しないノベル進行処理。
-import { getScenario } from '../data/scenarios/index.js?v=0.0.13';
+import { getScenario } from '../data/scenarios/index.js?v=0.0.14';
 export function initialStory(scenarioId = 'prologue') {
   const scenario = getScenario(scenarioId);
   if (!scenario?.scenes.length) throw new Error('Unknown or empty scenario');
@@ -16,12 +17,15 @@ export function normalizeStory(value) {
   const missionRoute = scenario.id === 'prologue' && value.completed && value.route === 'mission01';
   const aftermath = scenario.id === 'mission01-after';
   const nextMissionRoute = aftermath && value.completed && value.route === 'mission02';
-  if (value.route !== scenario.route && !missionRoute && !nextMissionRoute) return null;
+  const election = normalizeElection(value.election);
+  const mission03Route = aftermath && value.completed && value.route === 'mission03' && election?.status === 'won';
+  if (value.route !== scenario.route && !missionRoute && !nextMissionRoute && !mission03Route) return null;
   const index = scenario.scenes.findIndex(s => s.id === value.sceneId);
   if (index < 0 || (value.completed && index !== scenario.scenes.length - 1)) return null;
   const mission = normalizeMission(value.mission);
-  if (aftermath && mission.results.length !== rounds.length) return null;
-  return { version: 1, route: nextMissionRoute ? 'mission02' : missionRoute ? 'mission01' : scenario.route, scenarioId: scenario.id, sceneId: value.sceneId, completed: value.completed, ...((missionRoute && value.mission) || aftermath ? {mission} : {}) };
+  // 0.0.13の再挑戦で旧ミッション記録が上書きされた場合でも、到達済みの本編は維持する。
+  if (aftermath && !nextMissionRoute && !mission03Route && mission.results.length !== rounds.length) return null;
+  return { version: 1, route: mission03Route ? 'mission03' : nextMissionRoute ? 'mission02' : missionRoute ? 'mission01' : scenario.route, scenarioId: scenario.id, sceneId: value.sceneId, completed: value.completed, ...((missionRoute && value.mission) || aftermath ? {mission} : {}), ...((nextMissionRoute || mission03Route) && election ? {election} : {}), ...(aftermath && value.replay ? {replay:normalizeMission(value.replay), replayTotal:Number.isSafeInteger(value.replayTotal)&&value.replayTotal>=0?value.replayTotal:0} : {}) };
 }
 export function storyPosition(story) {
   const scenario = getScenario(story.scenarioId);
