@@ -1,0 +1,24 @@
+import { read, write, COUNTER_KEY, STORY_KEY, SETTINGS_KEY, isCount, isStory, isSettings, newStory } from './save.js';
+export function createState(storage) {
+  const counter = read(COUNTER_KEY, isCount, 0, storage);
+  const story = read(STORY_KEY, isStory, null, storage);
+  const settings = read(SETTINGS_KEY, isSettings, { largeText: false }, storage);
+  return {
+    counter: counter.value, story: story.value, settings: settings.value,
+    errors: { counter: counter.error, story: story.error, settings: settings.error },
+    increment() {
+      if (this.counter === Number.MAX_SAFE_INTEGER) return '数字の上限に達しました。';
+      this.counter++;
+      this.errors.counter = !write(COUNTER_KEY, this.counter, storage);
+      return this.errors.counter ? '自動保存できませんでした。ブラウザの設定を確認してください。' : '';
+    },
+    start() {
+      this.story = newStory();
+      this.errors.story = !write(STORY_KEY, this.story, storage);
+    },
+    setLargeText(value) {
+      this.settings = { largeText: value };
+      this.errors.settings = !write(SETTINGS_KEY, this.settings, storage);
+    }
+  };
+}

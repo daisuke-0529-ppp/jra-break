@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createState} from '../src/core/state.js';
+import {COUNTER_KEY, STORY_KEY, SETTINGS_KEY} from '../src/core/save.js';
+import {currentRoute} from '../src/core/router.js';
+const memory = (initial={}) => { const data = new Map(Object.entries(initial)); return { getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v) }; };
+test('legacy counter retains key and reloads',()=>{const s=memory({[COUNTER_KEY]:'150'});const a=createState(s);assert.equal(a.counter,150);assert.equal(a.increment(),'');assert.equal(createState(s).counter,151);});
+test('new story does not change counter',()=>{const s=memory({[COUNTER_KEY]:'3'});const a=createState(s);assert.equal(a.story,null);a.start();assert.equal(createState(s).story.route,'prologue');assert.equal(s.getItem(COUNTER_KEY),'3');});
+test('settings persists independently',()=>{const s=memory();const a=createState(s);a.setLargeText(true);assert.equal(createState(s).settings.largeText,true);assert.equal(s.getItem(STORY_KEY),null);});
+test('invalid values fall back safely',()=>{const s=memory({[COUNTER_KEY]:'-1',[STORY_KEY]:'{"version":1,"route":"bad"}',[SETTINGS_KEY]:'not json'});const a=createState(s);assert.equal(a.counter,0);assert.equal(a.story,null);assert.equal(a.settings.largeText,false);assert.deepEqual(a.errors,{counter:true,story:true,settings:true});});
+test('blocked storage does not crash and reports error',()=>{const s={getItem(){throw Error()},setItem(){throw Error()}};const a=createState(s);assert.ok(a.increment());a.start();assert.equal(a.errors.story,true);a.setLargeText(true);assert.equal(a.errors.settings,true);});
+test('counter overflow protected',()=>{const a=createState(memory({[COUNTER_KEY]:String(Number.MAX_SAFE_INTEGER)}));assert.match(a.increment(),/上限/);assert.equal(a.counter,Number.MAX_SAFE_INTEGER);});
+test('routes use hash and default to title',()=>{assert.equal(currentRoute(''),'title');assert.equal(currentRoute('#/counter'),'counter');assert.equal(currentRoute('#/unknown'),'title');});

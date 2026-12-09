@@ -1,0 +1,11 @@
+:root { color-scheme: light; --green:#176842; --green-dark:#10492f; --blue:#23548c; --ink:#222a27; --muted:#58655e; --line:#d4ddd6; --paper:#fff; --bg:#f1f5f1; font-family: -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif; font-size:16px; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); line-height:1.65; }
+button,input { font:inherit; }
+button,a,input { -webkit-tap-highlight-color:transparent; }
+button,a { touch-action:manipulation; }
+a { color:var(--blue); }
+button:focus-visible,a:focus-visible,input:focus-visible { outline:3px solid #215ca1; outline-offset:3px; }
+#main-content:focus { outline:none; }
+button:disabled { cursor:default; }
+.large-text { font-size:19px; }
