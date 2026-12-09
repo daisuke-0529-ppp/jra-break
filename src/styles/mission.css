@@ -99,3 +99,26 @@
 /* 選挙：国内競馬サイト風の情報帯と、タップしやすい行動一覧 */
 .election-page .menu-button{margin-top:9px}.election-intro{text-align:center;background:#eaf5ff;border-bottom:3px solid #c6def3;padding:16px 10px;margin:12px 0}.election-intro h2,.election-result h2{border:0;margin:0;font-size:1.3rem}.election-intro p{margin:8px 0}.election-intro b{display:inline-block;background:#fff2c3;padding:4px 14px;border-radius:4px}.election-emoji{font-size:3.2rem;line-height:1.2}.election-label{display:block;font-weight:800;color:#174778;margin-top:18px}.prefecture-select{font:inherit;font-size:1rem;width:100%;padding:12px 10px;background:white;border:2px solid #a5bfdc;border-radius:6px;color:#21334b;min-height:48px}.election-help{font-size:.82rem!important;color:var(--muted);line-height:1.6}.election-head{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:13px;font-size:.9rem}.election-head span{font-size:.8rem;white-space:nowrap;color:var(--muted)}.election-track,.support-track,.vote-bar{height:9px;background:#e3e9f0;border-radius:5px;overflow:hidden;margin:5px 0 12px;position:relative}.election-track i,.support-track i,.vote-bar i{display:block;height:100%;background:#2467b5;transition:width .2s}.election-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#ceddeb;border:1px solid #ceddeb;border-radius:6px;overflow:hidden;margin:10px 0}.election-stat{background:#f5f9ff;padding:7px 10px;min-width:0}.election-stat span{display:block;font-size:.76rem;font-weight:700;color:#536478}.election-stat strong{font-size:1.65rem;line-height:1.3;font-variant-numeric:tabular-nums}.election-stat small{font-size:.72rem;margin-left:3px}.support-label,.vote-row{display:flex;justify-content:space-between;gap:5px;font-size:.85rem}.support-track{height:13px}.support-track i{background:#f28b32}.support-track em{position:absolute;left:51%;top:0;height:100%;width:2px;background:#21334b}.campaign-news{background:#fff3ce;color:#613f16;padding:8px 10px;font-weight:700;border-left:4px solid #e79a36}.campaign-actions{display:grid;gap:6px;margin:10px 0 16px}.campaign-action{display:grid;grid-template-columns:34px minmax(0,1fr) 16px;gap:8px;align-items:center;text-align:left;min-height:68px;background:#fff;border:1px solid #b8cee5;border-bottom:3px solid #b8cee5;border-radius:6px;color:#174778;padding:7px 9px;cursor:pointer}.campaign-action:disabled{background:#f3f4f6;color:#727b85;border-color:#ddd;opacity:.75}.campaign-action small{display:block;font-size:.72rem;color:#536478;line-height:1.5}.campaign-action .campaign-cost{font-weight:700;color:#87521a}.campaign-icon{font-size:1.5rem;text-align:center}.campaign-action:active:not(:disabled){transform:translateY(1px);background:#eef5fc}.election-nav{border-top:1px solid #d8e2ed;margin-top:18px;padding-top:6px}.election-result{text-align:center;padding:18px 10px;background:#eaf5ff;margin:12px 0;border-radius:6px}.election-result.won{background:#fff0b8;border:2px solid #e4b041}.election-result.lost{background:#eef2f8;border:2px solid #b5c4d6}.election-result>span{display:block;font-size:.8rem;font-weight:900;color:#174778}.election-result>strong{display:block;font-size:3rem;line-height:1.4;color:#c74b25}.election-result.lost>strong{color:#536478}.vote-bar{height:16px}.vote-bar.rival i{background:#8a9aaf}.election-quote{padding:10px;background:#eaf5ff;font-weight:800;text-align:center;line-break:strict;word-break:normal}
 @media(prefers-reduced-motion:reduce){.election-track i,.support-track i,.vote-bar i{transition:none}}
+
+/* 0.0.15: 自由選択・自己ベスト・濃さの視覚表現 */
+.mini-select-lead{margin:14px 0 8px;line-height:1.65;}
+.mini-select-list{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid var(--line);}
+.mini-select-list li{border-bottom:1px solid var(--line);}
+.mini-select-item{display:flex;width:100%;align-items:center;text-align:left;gap:9px;padding:12px 5px;border:0;background:#fff;color:var(--ink);cursor:pointer;}
+.mini-select-item:active{background:#e8f3ff;}
+.mini-select-number{font-weight:900;color:var(--blue);font-size:.8rem;}
+.mini-select-icon{font-size:1.9rem;line-height:1;flex-shrink:0;}
+.mini-select-info{display:grid;gap:3px;flex:1;min-width:0;line-height:1.45;}
+.mini-select-info>b{font-size:1.05rem;line-break:strict;}
+.mini-select-info small{font-size:.75rem;color:var(--muted);}
+.mini-select-best{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);}
+.mini-select-best strong{font-size:1.15rem;color:#ac431a;}
+.mini-select-arrow{font-size:1.8rem;color:var(--blue);font-weight:700;}
+.mini-record-line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 4px;border-bottom:1px solid var(--line);}
+.mini-record-line b{font-variant-numeric:tabular-nums;}
+.tea-cup{background:linear-gradient(105deg,#d9e4e9b3,#ffffffa6 31%,#eef6f3b0 68%,#d9e5e6cc);box-shadow:inset 4px 0 5px #fff9,inset -4px 0 5px #72879230;}
+.tea-liquid,.tea-stream{background-color:rgba(188,229,170,.15);}
+.tea-liquid{border-top:1px solid #749d6e55;}
+.tea-sample{display:inline-block;width:26px;height:19px;border:1px solid #9bacaa;border-radius:4px;background-color:rgba(188,229,170,.15);}
+.strength-track{background:#eaf0ed;}
+.strength-track i{background:rgba(188,229,170,.15);}

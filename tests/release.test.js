@@ -22,7 +22,7 @@ test('mission list always has exactly two rows, including old one-round save',()
   const html=mission01Page({story:{mission:{results}},errors:{}});
   assert.equal((html.match(/<li>/g)||[]).length,2);
   assert.doesNotMatch(html,/トイレットペーパー|\/\s*3|3ゲーム/);
-  if(results.length===1) assert.match(html,/2 \/ 2/);
+  if(results.length===1) assert.match(html,/ストーリーを進める/);
   if(results.length===3) assert.match(html,/162円/);
  }
 });

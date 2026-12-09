@@ -1,2 +1,2 @@
-import { novelPage } from '../../components/novel.js?v=0.0.14';
+import { novelPage } from '../../components/novel.js?v=0.0.15';
 export function prologuePage(state) { return novelPage(state); }

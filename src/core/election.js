@@ -1,5 +1,5 @@
-import {prefectures} from '../data/prefectures/index.js?v=0.0.14';
-import {DAYS,initialStats,actions} from '../data/elections/governor.js?v=0.0.14';
+import {prefectures} from '../data/prefectures/index.js?v=0.0.15';
+import {DAYS,initialStats,actions} from '../data/elections/governor.js?v=0.0.15';
 const clamp=(n)=>Math.max(0,Math.min(100,n));
 export function newElection(prefecture){
  if(!prefectures.includes(prefecture))return null;

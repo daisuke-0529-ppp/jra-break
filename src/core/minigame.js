@@ -33,3 +33,10 @@ export function teaStrength(actions) {
   const n=Number.isSafeInteger(actions)&&actions>=0?actions:0;
   return 100+Math.min(n,MAX_ACTIONS)*5;
 }
+
+// 100%は透き通った淡緑、350%は濃い深緑。色は演出上の値。
+export function teaColor(actions){
+  const shade=Math.min(1,Math.max(0,(teaStrength(actions)-100)/250));
+  const rgb=[188,229,170].map((v,i)=>Math.round(v+([2,42,20][i]-v)*shade));
+  return `rgba(${rgb.join(',')},${(0.15+0.85*shade).toFixed(3)})`;
+}

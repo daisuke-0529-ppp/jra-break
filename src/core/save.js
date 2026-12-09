@@ -1,4 +1,4 @@
-import { initialStory, normalizeStory } from './novel.js?v=0.0.14';
+import { initialStory, normalizeStory } from './novel.js?v=0.0.15';
 // カウンターの保存キーは旧版から変更しない。
 export const COUNTER_KEY = 'datou-jra:counter:v1';
 export const STORY_KEY = 'datou-jra:story:v1';

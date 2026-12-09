@@ -1,16 +1,22 @@
-import {newElection,electionTurn,countVotes} from './election.js?v=0.0.14';
-import { rounds } from '../data/minigames/mission01.js?v=0.0.14';
-import { appendResult, normalizeMission } from './mission-progress.js?v=0.0.14';
-import { initialStory, normalizeStory, advanceStory, finishStory } from './novel.js?v=0.0.14';
-import { read, write, COUNTER_KEY, STORY_KEY, SETTINGS_KEY, isCount, isStory, isSettings, newStory } from './save.js?v=0.0.14';
+import {RECORDS_KEY,normalizeRecords,validRecords,recordScore,seedRecords} from './minigame-records.js?v=0.0.15';
+import {newElection,electionTurn,countVotes} from './election.js?v=0.0.15';
+import { rounds } from '../data/minigames/mission01.js?v=0.0.15';
+import { appendResult, normalizeMission } from './mission-progress.js?v=0.0.15';
+import { initialStory, normalizeStory, advanceStory, finishStory } from './novel.js?v=0.0.15';
+import { read, write, COUNTER_KEY, STORY_KEY, SETTINGS_KEY, isCount, isStory, isSettings, newStory } from './save.js?v=0.0.15';
 export const replayUnlocked = story => ['mission02','mission03'].includes(story?.route);
 export function createState(storage) {
   const counter = read(COUNTER_KEY, isCount, 0, storage);
   const story = read(STORY_KEY, isStory, null, storage);
   const settings = read(SETTINGS_KEY, isSettings, { largeText: false }, storage);
+  const cleanStory=normalizeStory(story.value);
+  const savedRecords=read(RECORDS_KEY,validRecords,null,storage);
+  const records=savedRecords.value?normalizeRecords(savedRecords.value):seedRecords(cleanStory);
+  const recordsError=savedRecords.error||(!savedRecords.value&&!write(RECORDS_KEY,records,storage));
   return {
-    counter: counter.value, story: normalizeStory(story.value), settings: settings.value,
-    errors: { counter: counter.error, story: story.error, settings: settings.error },
+    records, lastMiniResult:null,
+    counter: counter.value, story: cleanStory, settings: settings.value,
+    errors: { counter: counter.error, story: story.error, settings: settings.error, records:recordsError },
     increment() {
       if (this.counter === Number.MAX_SAFE_INTEGER) return '数字の上限に達しました。';
       this.counter++;
@@ -37,25 +43,30 @@ export function createState(storage) {
       this.errors.story = !write(STORY_KEY, this.story, storage);
       return true;
     },
+    saveMiniRecord(id,actions) {
+      const result=recordScore(this.records,id,actions);if(!result)return false;
+      this.records=result.records;this.lastMiniResult={id,score:result.score,best:result.best,newBest:result.newBest,attempts:result.attempts};
+      this.errors.records=!write(RECORDS_KEY,this.records,storage);return true;
+    },
     recordRound(id, actions) {
       if (this.story?.route !== 'mission01') return false;
       const mission = appendResult(this.story.mission,id,actions);
       if (!mission) return false;
       this.story = {...this.story, mission};
       this.errors.story = !write(STORY_KEY,this.story,storage);
-      return true;
+      return this.saveMiniRecord(id,actions);
     },
     enterAftermath() {
       if (this.story?.route !== 'mission01' || !this.story.completed) return false;
       const mission = normalizeMission(this.story.mission);
-      if (mission.results.length !== rounds.length) return false;
+      if (mission.results.length === 0) return false;
       this.story = {...initialStory('mission01-after'), mission};
       this.errors.story = !write(STORY_KEY,this.story,storage);
       return true;
     },
     enterMission02() {
       if (this.story?.route !== 'mission01-after' || !this.story.completed || this.story.scenarioId !== 'mission01-after') return false;
-      if (normalizeMission(this.story.mission).results.length !== rounds.length) return false;
+      if (normalizeMission(this.story.mission).results.length === 0) return false;
       this.story = {...this.story, route:'mission02'};
       this.errors.story = !write(STORY_KEY,this.story,storage);
       return true;
@@ -92,8 +103,8 @@ export function createState(storage) {
     recordReplay(id,actions) {
       if(!replayUnlocked(this.story))return false;
       const replay=appendResult(this.story.replay,id,actions);if(!replay)return false;
-      const replayTotal=Math.min(Number.MAX_SAFE_INTEGER,(this.story.replayTotal||0)+replay.results.at(-1).score);
-      this.story={...this.story,replay,replayTotal};this.errors.story=!write(STORY_KEY,this.story,storage);return true;
+      const replayTotal=Math.min(Number.MAX_SAFE_INTEGER,(this.story.replayTotal||0)+actions*rounds.find(r=>r.id===id).unit);
+      this.story={...this.story,replay,replayTotal};this.errors.story=!write(STORY_KEY,this.story,storage);return this.saveMiniRecord(id,actions);
     },
     retryReplay() {
       if(!replayUnlocked(this.story)||normalizeMission(this.story.replay).results.length!==rounds.length)return false;

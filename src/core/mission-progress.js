@@ -1,20 +1,20 @@
-import {rounds} from '../data/minigames/mission01.js?v=0.0.14';
-import {MAX_ACTIONS} from './minigame.js?v=0.0.14';
-export function normalizeMission(value) {
-  if (!value || typeof value !== 'object' || !Array.isArray(value.results)) return {results:[]};
-  // 旧版の3ゲームセーブは先頭2件のみ引き継ぐ。
-  const results=[];
-  for (const [i,r] of value.results.slice(0,rounds.length).entries()) {
-    const spec=rounds[i];
-    if (!r || r.id!==spec.id || !Number.isSafeInteger(r.actions) || r.actions<0 || r.actions>MAX_ACTIONS) break;
-    results.push({id:spec.id,actions:r.actions,score:r.actions*spec.unit});
+import {rounds} from '../data/minigames/mission01.js?v=0.0.15';
+import {MAX_ACTIONS} from './minigame.js?v=0.0.15';
+function resultFor(id,actions){
+  const spec=rounds.find(r=>r.id===id);
+  return spec&&Number.isSafeInteger(actions)&&actions>=0&&actions<=MAX_ACTIONS?{id,actions,score:actions*spec.unit}:null;
+}
+export function normalizeMission(value){
+  const byId=new Map();
+  for(const r of Array.isArray(value?.results)?value.results:[]){
+    const clean=resultFor(r?.id,r?.actions);
+    if(clean)byId.set(clean.id,clean);
   }
-  return {results};
+  return {results:rounds.map(r=>byId.get(r.id)).filter(Boolean)};
 }
-export function appendResult(mission,id,actions) {
-  const clean=normalizeMission(mission);
-  const spec=rounds[clean.results.length];
-  if (!spec || spec.id!==id || !Number.isSafeInteger(actions) || actions<0 || actions>MAX_ACTIONS) return null;
-  return {results:[...clean.results,{id,actions,score:actions*spec.unit}]};
+// どちらからでも選べる。各ゲームの直近の結果を保存する。
+export function appendResult(mission,id,actions){
+  const result=resultFor(id,actions);if(!result)return null;
+  return normalizeMission({results:[...normalizeMission(mission).results,result]});
 }
-export const missionTotal = mission => normalizeMission(mission).results.reduce((sum,r)=>sum+r.score,0);
+export const missionTotal=mission=>normalizeMission(mission).results.reduce((sum,r)=>sum+r.score,0);

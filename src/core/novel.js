@@ -1,8 +1,8 @@
-import {normalizeElection} from './election.js?v=0.0.14';
-import { rounds } from '../data/minigames/mission01.js?v=0.0.14';
-import { normalizeMission, missionTotal } from './mission-progress.js?v=0.0.14';
+import {normalizeElection} from './election.js?v=0.0.15';
+import { rounds } from '../data/minigames/mission01.js?v=0.0.15';
+import { normalizeMission, missionTotal } from './mission-progress.js?v=0.0.15';
 // DOMやlocalStorageに依存しないノベル進行処理。
-import { getScenario } from '../data/scenarios/index.js?v=0.0.14';
+import { getScenario } from '../data/scenarios/index.js?v=0.0.15';
 export function initialStory(scenarioId = 'prologue') {
   const scenario = getScenario(scenarioId);
   if (!scenario?.scenes.length) throw new Error('Unknown or empty scenario');
@@ -24,7 +24,7 @@ export function normalizeStory(value) {
   if (index < 0 || (value.completed && index !== scenario.scenes.length - 1)) return null;
   const mission = normalizeMission(value.mission);
   // 0.0.13の再挑戦で旧ミッション記録が上書きされた場合でも、到達済みの本編は維持する。
-  if (aftermath && !nextMissionRoute && !mission03Route && mission.results.length !== rounds.length) return null;
+  if (aftermath && !nextMissionRoute && !mission03Route && mission.results.length === 0) return null;
   return { version: 1, route: mission03Route ? 'mission03' : nextMissionRoute ? 'mission02' : missionRoute ? 'mission01' : scenario.route, scenarioId: scenario.id, sceneId: value.sceneId, completed: value.completed, ...((missionRoute && value.mission) || aftermath ? {mission} : {}), ...((nextMissionRoute || mission03Route) && election ? {election} : {}), ...(aftermath && value.replay ? {replay:normalizeMission(value.replay), replayTotal:Number.isSafeInteger(value.replayTotal)&&value.replayTotal>=0?value.replayTotal:0} : {}) };
 }
 export function storyPosition(story) {

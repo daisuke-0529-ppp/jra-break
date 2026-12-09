@@ -1,19 +1,18 @@
-import {miniGamePage,mountMiniGame} from './components/minigame.js?v=0.0.14';
-import {rounds} from './data/minigames/mission01.js?v=0.0.14';
-import {normalizeMission} from './core/mission-progress.js?v=0.0.14';
-import { mountNovel } from './components/novel.js?v=0.0.14';
-import { createState,replayUnlocked } from './core/state.js?v=0.0.14';
-import { startRouter, navigate } from './core/router.js?v=0.0.14';
-import { layout } from './components/layout.js?v=0.0.14';
-import { titlePage } from './pages/title.js?v=0.0.14';
-import { settingsPage } from './pages/settings.js?v=0.0.14';
-import { counterPage } from './pages/counter.js?v=0.0.14';
-import { prologuePage } from './chapters/prologue/page.js?v=0.0.14';
-import { mission01Page } from './chapters/chapter01/mission01/page.js?v=0.0.14';
-import { mission02Page } from './chapters/chapter01/mission02/page.js?v=0.0.14';
-import { mission03Page } from './chapters/chapter01/mission03/page.js?v=0.0.14';
-import { minigamesPage } from './pages/minigames.js?v=0.0.14';
-const VERSION = '0.0.14';
+import {miniGamePage,mountMiniGame,miniResultPage} from './components/minigame.js?v=0.0.15';
+import {rounds} from './data/minigames/mission01.js?v=0.0.15';
+import { mountNovel } from './components/novel.js?v=0.0.15';
+import { createState,replayUnlocked } from './core/state.js?v=0.0.15';
+import { startRouter, navigate } from './core/router.js?v=0.0.15';
+import { layout } from './components/layout.js?v=0.0.15';
+import { titlePage } from './pages/title.js?v=0.0.15';
+import { settingsPage } from './pages/settings.js?v=0.0.15';
+import { counterPage } from './pages/counter.js?v=0.0.15';
+import { prologuePage } from './chapters/prologue/page.js?v=0.0.15';
+import { mission01Page } from './chapters/chapter01/mission01/page.js?v=0.0.15';
+import { mission02Page } from './chapters/chapter01/mission02/page.js?v=0.0.15';
+import { mission03Page } from './chapters/chapter01/mission03/page.js?v=0.0.15';
+import { minigamesPage } from './pages/minigames.js?v=0.0.15';
+const VERSION = '0.0.15';
 let novelView = null;
 let miniView = null;
 const state = createState();
@@ -22,9 +21,15 @@ const pages = { title: titlePage, settings: settingsPage, counter: counterPage, 
 const titles = { title: 'タイトル', settings: '設定', counter: '開発基盤テスト', prologue: '序章 俺の金を返せ', mission01: 'MISSION 01', 'mission01-after': '個人の力の限界', mission02: 'MISSION 02', mission03:'MISSION 03', minigames:'ミニゲーム' };
 function applySettings() { document.documentElement.classList.toggle('large-text', state.settings.largeText); }
 let displayedRoute='title';
+let pendingMiniResult=null;
+function showMiniResult(spec,result){
+  miniView?.dispose();miniView=null;pendingMiniResult=null;
+  app.innerHTML=layout(miniResultPage(spec,result,state.errors.story||state.errors.records),VERSION);
+  document.getElementById('main-content').focus({preventScroll:true});window.scrollTo(0,0);
+}
 function render(route) {
   novelView?.dispose(); novelView = null;
-  miniView?.dispose(); miniView = null;
+  miniView?.dispose(); miniView = null; pendingMiniResult=null;
   const storyRoutes = ['prologue','mission01','mission01-after','mission02','mission03'];
   if ((storyRoutes.includes(route) && state.story?.route !== route) || (route==='minigames'&&!replayUnlocked(state.story))) {
     const target = state.story?.route || 'title';
@@ -65,18 +70,25 @@ app.addEventListener('click', event => {
     case 'mini-start': {
       const replay=displayedRoute==='minigames';
       if (miniView || !(replay?replayUnlocked(state.story):state.story?.route==='mission01'&&displayedRoute==='mission01')) break;
-      const index=normalizeMission(replay?state.story.replay:state.story.mission).results.length;
+      const index=rounds.findIndex(r=>r.id===button.dataset.game);
       const spec=rounds[index];
       if (!spec) break;
       app.innerHTML=layout(miniGamePage(spec,index),VERSION);
       document.getElementById('main-content').focus({preventScroll:true});
       window.scrollTo(0,0);
-      miniView=mountMiniGame(app,spec,(actions,holdResult=false)=>{if(replay)state.recordReplay(spec.id,actions);else state.recordRound(spec.id,actions);if(!holdResult)render(replay?'minigames':'mission01');});
+      miniView=mountMiniGame(app,spec,(actions,holdResult=false)=>{
+        const saved=replay?state.recordReplay(spec.id,actions):state.recordRound(spec.id,actions);
+        if(!saved){render(displayedRoute);return;}
+        const result=state.lastMiniResult;
+        if(holdResult)pendingMiniResult={spec,result};else showMiniResult(spec,result);
+      });
       break;
     }
     case 'mini-next':
-      if (miniView) render(displayedRoute);
+      if(pendingMiniResult)showMiniResult(pendingMiniResult.spec,pendingMiniResult.result);
       break;
+    case 'mini-list':
+      render(displayedRoute);break;
     case 'mini-cancel':
       if (miniView && window.confirm('このミニゲームを中断しますか？ 完了済みの結果は残ります。')) render(displayedRoute);
       break;
