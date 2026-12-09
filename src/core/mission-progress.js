@@ -1,5 +1,5 @@
-import {rounds} from '../data/minigames/mission01.js?v=0.0.29';
-import {MAX_ACTIONS} from './minigame.js?v=0.0.29';
+import {rounds} from '../data/minigames/mission01.js?v=0.0.31';
+import {MAX_ACTIONS} from './minigame.js?v=0.0.31';
 function resultFor(id,actions){
   const spec=rounds.find(r=>r.id===id);
   return spec&&Number.isSafeInteger(actions)&&actions>=0&&actions<=MAX_ACTIONS?{id,actions,score:actions*spec.unit}:null;

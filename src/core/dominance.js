@@ -1,4 +1,4 @@
-import {ACTIONS,LIMIT,TARGET,METRICS} from '../data/operations/dominance.js?v=0.0.29';
+import {ACTIONS,LIMIT,TARGET,METRICS} from '../data/operations/dominance.js?v=0.0.31';
 const clamp=n=>Math.max(0,Math.min(100,n));
 export function newDominance(story){const {returns:r,alliance:a,construction:b,crisis:c,arc,international:w}=story||{};const last=r?.ledger?.at(-1);if(r?.phase!=='complete'||!last||!a||!b||!c||!arc?.result?.impact||!w)return null;
  const base={sales:last.sales,visitors:last.homeVisitors+last.partnerVisitors,condition:r.condition,support:Math.min(65,Math.round(40+(r.support-75)*.6)),horses:r.partners*700+b.stables+(a.levels.farm===2?600:0)+(a.levels.training===2?400:0),prize:60000+w.prize*4,world:arc.result.impact.worldFame,politics:clamp(c.council+r.partners*2),other:last.other,baseExpense:last.baseExpense,media:last.media,streamCost:last.streamCost,maintenance:last.maintenance,policy:{...r.applied}};

@@ -1,5 +1,5 @@
-import {LIMIT,RATES,TARGET} from '../../../data/operations/returns.js?v=0.0.29';
-import {returnsMetrics,returnsEstimate,returnsReady} from '../../../core/returns.js?v=0.0.29';
+import {LIMIT,RATES,TARGET} from '../../../data/operations/returns.js?v=0.0.31';
+import {returnsMetrics,returnsEstimate,returnsReady} from '../../../core/returns.js?v=0.0.31';
 const fmt=n=>n.toLocaleString('ja-JP'),yen=n=>`${fmt(n)}万円`,signed=n=>`${n>=0?'+':''}${yen(n)}`;
 const row=(n,v)=>`<div><span>${n}</span><b>${v}</b></div>`;
 const stat=(n,v)=>`<div><small>${n}</small><strong>${v}</strong></div>`;

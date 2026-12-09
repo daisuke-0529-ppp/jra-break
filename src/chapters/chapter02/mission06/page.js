@@ -1,5 +1,5 @@
-import {LIMIT,TARGET,PLANS,SUPPORT,GRADE} from '../../../data/operations/season.js?v=0.0.29';
-import {newSeason,seasonCan,seasonEstimate,seasonTotals} from '../../../core/season.js?v=0.0.29';
+import {LIMIT,TARGET,PLANS,SUPPORT,GRADE} from '../../../data/operations/season.js?v=0.0.31';
+import {newSeason,seasonCan,seasonEstimate,seasonTotals} from '../../../core/season.js?v=0.0.31';
 const fmt=n=>n.toLocaleString('ja-JP'),yen=n=>`${fmt(n)}万円`,signed=n=>`${n>=0?'+':''}${yen(n)}`;
 const names={months:'通常開催月数',visitors:'延べ来場者',fame:'知名度',condition:'馬場状態',trust:'JRAとの関係値',profitable:'黒字開催月数'};
 const val=(k,v)=>k==='visitors'?`${fmt(v)}人`:['months','profitable'].includes(k)?`${v}か月`:`${v}`;

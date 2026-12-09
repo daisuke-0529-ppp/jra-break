@@ -1,4 +1,4 @@
-import {WEEKS,START_CASH,TRUST_TARGET,READY_TARGET,NEGOTIATION,EVENTS} from '../data/operations/invitation.js?v=0.0.29';
+import {WEEKS,START_CASH,TRUST_TARGET,READY_TARGET,NEGOTIATION,EVENTS} from '../data/operations/invitation.js?v=0.0.31';
 const clamp=(v)=>Math.min(100,Math.max(0,v));
 export function newOperations(b){return {phase:'negotiation',week:0,cash:START_CASH,trust:15,ready:Math.min(35,Math.floor(b.quality/3)),publicity:0,history:[],result:null};}
 export const eligible=o=>o?.phase==='negotiation'&&o.trust>=TRUST_TARGET&&o.ready>=READY_TARGET;

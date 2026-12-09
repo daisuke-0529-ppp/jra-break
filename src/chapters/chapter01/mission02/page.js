@@ -1,6 +1,6 @@
-import {prefectures} from '../../../data/prefectures/index.js?v=0.0.29';
-import {DAYS,actions} from '../../../data/elections/governor.js?v=0.0.29';
-import {canAct} from '../../../core/election.js?v=0.0.29';
+import {prefectures} from '../../../data/prefectures/index.js?v=0.0.31';
+import {DAYS,actions} from '../../../data/elections/governor.js?v=0.0.31';
+import {canAct} from '../../../core/election.js?v=0.0.31';
 const button=(action,label)=>`<button class="menu-button primary" data-action="${action}" type="button">${label}<span>›</span></button>`;
 const metric=(label,value,unit)=>`<div class="election-stat"><span>${label}</span><strong>${value}<small>${unit}</small></strong></div>`;
 export function mission02Page(state){

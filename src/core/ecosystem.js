@@ -1,4 +1,4 @@
-import {BUSINESSES,LINKS,ACTIONS,LIMIT,TARGET} from '../data/operations/ecosystem.js?v=0.0.29';
+import {BUSINESSES,LINKS,ACTIONS,LIMIT,TARGET} from '../data/operations/ecosystem.js?v=0.0.31';
 const clamp=n=>Math.max(0,Math.min(100,n));
 export function newEcosystem(b,c){if(b?.phase!=='complete'||c?.phase!=='complete')return null;return {phase:'active',month:0,cash:c.cash,initialCash:c.cash,condition:c.condition,fans:c.fans,staff:c.staff,sponsor:c.sponsor,reformed:c.reformed,levels:Object.fromEntries(BUSINESSES.map(x=>[x.id,0])),investor:false,streak:0,history:[],ledger:[]};}
 export function ecosystemMetrics(s){return {businesses:BUSINESSES.filter(b=>s.levels[b.id]>0).length,links:LINKS.filter(l=>s.levels[l.a]&&s.levels[l.b]).length,upgraded:BUSINESSES.filter(b=>s.levels[b.id]===2).length,streak:s.streak,cash:s.cash};}

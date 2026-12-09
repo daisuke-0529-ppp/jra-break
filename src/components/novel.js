@@ -1,4 +1,4 @@
-import { storyPosition } from '../core/novel.js?v=0.0.29';
+import { storyPosition } from '../core/novel.js?v=0.0.31';
 // シナリオデータをHTMLとして実行しない。文字列は必ずエスケープ。
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const asset = path => typeof path === 'string' && /^\.\/assets\/[\w./-]+$/.test(path) && !path.includes('..') ? escape(path) : '';

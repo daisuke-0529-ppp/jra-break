@@ -1,4 +1,4 @@
-import {ACTIONS,EVENTS,LIMIT,TARGET} from '../data/operations/crisis.js?v=0.0.29';
+import {ACTIONS,EVENTS,LIMIT,TARGET} from '../data/operations/crisis.js?v=0.0.31';
 const clamp=n=>Math.max(0,Math.min(100,n));
 export function newCrisis(b,a){if(b?.phase!=='complete'||a?.phase!=='complete'||a.result?.rank!==1)return null;return {phase:'active',month:0,cash:a.cash,initialCash:a.cash,condition:clamp(a.condition),fans:clamp(30+(a.result.impact?.fanSupport??35)),independence:15,staff:55,council:45,domesticSponsor:a.domesticSponsor,sponsor:false,reformed:false,bridge:false,streak:0,ownShare:0,history:[],ledger:[]};}
 export const crisisEvent=month=>EVENTS.find(e=>e.month===month)||null;

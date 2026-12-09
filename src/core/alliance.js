@@ -1,5 +1,5 @@
-import {VENUES,ACTIONS,LIMIT,TARGET} from '../data/operations/alliance.js?v=0.0.29';
-import {BUSINESSES,LINKS} from '../data/operations/ecosystem.js?v=0.0.29';
+import {VENUES,ACTIONS,LIMIT,TARGET} from '../data/operations/alliance.js?v=0.0.31';
+import {BUSINESSES,LINKS} from '../data/operations/ecosystem.js?v=0.0.31';
 const clamp=n=>Math.max(0,Math.min(100,n));
 export function newAlliance(b,e){if(b?.phase!=='complete'||e?.phase!=='complete')return null;return {phase:'active',month:0,cash:e.cash,initialCash:e.cash,condition:e.condition,fans:e.fans,staff:e.staff,sponsor:e.sponsor,reformed:e.reformed,levels:{...e.levels},venues:Object.fromEntries(VENUES.map(v=>[v.id,{trust:v.base,visited:false,offer:null,joined:false}])),investor:false,streak:0,history:[],ledger:[]};}
 export function allianceMetrics(s){const partners=VENUES.filter(v=>s.venues[v.id].joined);return {partners:partners.length,regions:partners.map(v=>v.region),visitors:partners.reduce((n,v)=>n+v.visitors,0),networkIncome:partners.reduce((n,v)=>n+v.revenue,0),streak:s.streak,cash:s.cash,condition:s.condition};}

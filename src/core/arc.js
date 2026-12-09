@@ -1,5 +1,5 @@
-import {ACTIONS,JOCKEYS,TACTICS,RIVALS,LIMIT,ENTRY_COST,WIN_PRIZE} from '../data/racing/arc.js?v=0.0.29';
-import {regularEstimate} from './international.js?v=0.0.29';
+import {ACTIONS,JOCKEYS,TACTICS,RIVALS,LIMIT,ENTRY_COST,WIN_PRIZE} from '../data/racing/arc.js?v=0.0.31';
+import {regularEstimate} from './international.js?v=0.0.31';
 const clamp=n=>Math.max(0,Math.min(100,n));
 export function newArc(t){if(t?.phase!=='complete'||!t.stats)return null;return {phase:'active',week:0,cash:t.cash,initialCash:t.cash,condition:t.condition,fame:t.fame,domesticSponsor:t.domesticSponsor,adapt:0,fatigue:t.fatigue,travelled:false,sponsor:false,jockey:'partner',tactic:'mid',history:[],regular:[],result:null};}
 export function arcCost(a){return ENTRY_COST+JOCKEYS.find(j=>j.id===a.jockey).cost;}
