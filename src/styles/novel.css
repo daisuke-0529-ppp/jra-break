@@ -15,7 +15,7 @@
 .novel-character { display:block; width:min(90%,360px); max-height:100%; object-fit:contain; align-self:end; margin-top:20px; }
 .novel-dialogue { position:relative; border:2px solid #a5bfdc; border-radius:0 0 8px 8px; background:#fff; padding:11px 13px 8px; }
 .novel-speaker { display:inline-block; background:var(--blue); color:white; padding:2px 12px; font-size:.8rem; font-weight:800; border-radius:4px; }
-.novel-text-button { display:grid; width:100%; text-align:left; min-height:7.5em; align-content:start; font-size:1rem; line-height:1.85; padding:10px 0 5px; border:0; background:none; color:var(--ink); white-space:pre-wrap; overflow-wrap:break-word; word-break:normal; line-break:strict; cursor:pointer; }
+.novel-text-button { display:grid; width:100%; text-align:left; min-height:8.1em; align-content:start; font-size:1rem; line-height:1.85; padding:10px 0 5px; border:0; background:none; color:var(--ink); white-space:pre-wrap; overflow-wrap:break-word; word-break:normal; line-break:strict; min-width:0; cursor:pointer; }
 .novel-dialogue-footer { display:flex; justify-content:space-between; color:var(--blue-dark); font-size:.72rem; font-weight:700; }
 .novel-next { margin-top:14px; }
 .novel-home { display:block; text-align:center; margin-top:8px; padding:8px; font-size:.84rem; }
@@ -50,12 +50,24 @@
 .visual-promise { background:repeating-conic-gradient(from 0deg at 50% 60%,#ffec8f 0deg 12deg,#ffc64e 12deg 24deg); }
 .visual-title { background:repeating-conic-gradient(from 0deg at 50% 50%,#e6f5ff 0deg 14deg,#a9d8f8 14deg 28deg); }
 .visual-title .visual-label { background:none; border:0; box-shadow:none; font-size:clamp(35px,12vw,70px); color:#d24e27; font-weight:1000; letter-spacing:-.08em; text-shadow:2px 2px 0 white,4px 4px 0 #203654; transform:rotate(-5deg); }
-.effect-enter .novel-visual { animation:scene-enter .32s ease-out both; }
-.effect-pop .novel-visual { animation:scene-pop .36s ease-out both; }
-.effect-drop .novel-visual { animation:scene-drop .42s ease-out both; }
-.effect-shake .novel-visual { animation:scene-shake .32s ease-out both; }
+/* 場面ごとに再生する登場演出。背景・会話欄は固定し、上部のキャラと小物だけを動かす。 */
+.effect-enter .novel-visual { animation:scene-enter .55s ease-out both; }
+.effect-pop .novel-visual { animation:scene-pop .5s ease-out both; }
+.effect-drop .novel-visual { animation:scene-drop .5s ease-out both; }
+.effect-shake .novel-visual { animation:scene-shake .4s ease-out both; }
 @keyframes scene-enter { from { opacity:0; } to { opacity:1; } }
-@keyframes scene-pop { 0% { opacity:0; transform:scale(.86); } 70% { transform:scale(1.04); } 100% { opacity:1; transform:scale(1); } }
-@keyframes scene-drop { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:translateY(0); } }
-@keyframes scene-shake { 0%,100% { transform:translateX(0); } 25%,75% { transform:translateX(-5px); } 50% { transform:translateX(5px); } }
+@keyframes scene-pop {
+  0% { opacity:0; transform:scale(.5); }
+  75% { opacity:1; transform:scale(1.13); }
+  100% { opacity:1; transform:scale(1); }
+}
+@keyframes scene-drop {
+  from { opacity:0; transform:translateY(-60px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes scene-shake {
+  0%,100% { transform:translateX(0); }
+  25%,75% { transform:translateX(-12px); }
+  50% { transform:translateX(12px); }
+}
 @media(prefers-reduced-motion:reduce) { .novel-stage .novel-visual { animation:none; } }

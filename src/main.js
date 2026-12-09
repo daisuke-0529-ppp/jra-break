@@ -7,7 +7,7 @@ import { settingsPage } from './pages/settings.js';
 import { counterPage } from './pages/counter.js';
 import { prologuePage } from './chapters/prologue/page.js';
 import { mission01Page } from './chapters/chapter01/mission01/page.js';
-const VERSION = '0.0.7';
+const VERSION = '0.0.8';
 let novelView = null;
 const state = createState();
 const app = document.getElementById('app');
