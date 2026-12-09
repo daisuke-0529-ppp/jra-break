@@ -1,7 +1,7 @@
-import { rounds } from '../data/minigames/mission01.js?v=0.0.12';
-import { normalizeMission, missionTotal } from './mission-progress.js?v=0.0.12';
+import { rounds } from '../data/minigames/mission01.js?v=0.0.13';
+import { normalizeMission, missionTotal } from './mission-progress.js?v=0.0.13';
 // DOMやlocalStorageに依存しないノベル進行処理。
-import { getScenario } from '../data/scenarios/index.js?v=0.0.12';
+import { getScenario } from '../data/scenarios/index.js?v=0.0.13';
 export function initialStory(scenarioId = 'prologue') {
   const scenario = getScenario(scenarioId);
   if (!scenario?.scenes.length) throw new Error('Unknown or empty scenario');

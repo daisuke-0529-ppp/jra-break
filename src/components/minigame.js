@@ -1,8 +1,8 @@
-import {rounds} from '../data/minigames/mission01.js?v=0.0.12';
-import {createRound,roundStatus,act,DURATION,insideDrop,teaStrength} from '../core/minigame.js?v=0.0.12';
+import {rounds} from '../data/minigames/mission01.js?v=0.0.13';
+import {createRound,roundStatus,act,DURATION,insideDrop,teaStrength} from '../core/minigame.js?v=0.0.13';
 const format=n=>n.toLocaleString('ja-JP');
-const pencilArt='<span class="pencil-art" aria-hidden="true"><i></i></span>';
-const sheetArt='<span class="sheet-art" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+const pencilArt='<span class="supply-photo-card" aria-hidden="true"><img class="supply-photo pencil-photo" src="./assets/images/mission01-pencil.webp?v=0.0.13" alt=""></span>';
+const sheetArt='<span class="supply-photo-card" aria-hidden="true"><img class="supply-photo sheet-photo" src="./assets/images/mission01-marksheet.webp?v=0.0.13" alt=""></span>';
 function pencilBoard(){return `<div class="discard-board" id="discard-board"><div class="basket-zone"><b>記入台</b><div class="supply-basket" id="supply-basket">${[0,1,2,3].map((n)=>`<button type="button" class="supply-item ${n%2?'supply-sheet':'supply-pencil'}" aria-label="${n%2?'マークシート':'鉛筆'}をつかむ" data-item="${n%2?'sheet':'pencil'}" disabled>${n%2?sheetArt:pencilArt}</button>`).join('')}</div><small>かごからつかむ</small></div><div class="bin-zone"><b>ゴミ箱</b><div class="trash-target" id="trash-target"><div class="trash-opening"></div><div class="trash-body"><span>ゴミ箱</span><i></i><i></i><i></i></div></div><small>ここにドロップ</small></div><div id="drag-ghost" class="drag-ghost" hidden></div></div><p id="drag-hint" class="machine-hint" role="status">ゴミ箱に入ると +2円</p><button id="mini-key" type="button" class="mini-key" disabled>代替操作：1個入れる</button>`;}
 function teaBoard(){return `<div class="tea-machine" id="tea-machine"><div class="machine-top"><b>無料給茶機</b><span>HOT / COLD</span></div><div class="machine-controls"><button type="button" class="drink-choice water-choice" id="water-choice">水</button><button type="button" class="drink-choice tea-choice" id="tea-choice">お茶</button><button type="button" class="drink-choice strong-choice" id="mini-input" disabled>濃いめ</button></div><div class="machine-display" id="machine-display" role="status">「お茶」を選んでください</div><div class="dispenser"><div class="nozzle"></div><div class="tea-stream" id="tea-stream"></div><div class="tea-cup" id="mini-object"><div class="tea-liquid" id="tea-liquid"></div><span class="cup-rim"></span></div><div class="drip-tray"></div></div><div class="strength-meter"><span>お茶の濃さ（ゲーム内）</span><strong id="tea-strength">100%</strong><div class="strength-track"><i id="strength-fill"></i></div></div></div><p class="machine-hint" id="tea-hint">「お茶」を押すと10秒の調整時間が始まります。</p><button type="button" class="menu-button primary" id="tea-next" data-action="mini-next" hidden>結果を見る<span>›</span></button>`;}
 export function miniGamePage(spec,index) {
@@ -27,7 +27,15 @@ export function mountMiniGame(root,spec,onFinish,{clock=()=>performance.now()}={
     bar.style.width=`${status.remaining/DURATION*100}%`;
     if(status.phase!==phase){phase=status.phase;stage.dataset.phase=phase;if(spec.mode==='tap')input.disabled=phase!=='playing';if(key)key.disabled=phase!=='playing';items.forEach(el=>el.disabled=phase!=='playing');}
     countdown.hidden=status.phase!=='countdown';if(!countdown.hidden)countdown.textContent=String(status.countdown);
-    if(isTea){const strength=teaStrength(status.actions);get('tea-strength').textContent=`${format(strength)}%`;const shade=Math.min(1,status.actions/60);get('tea-liquid').style.backgroundColor=`hsl(${47-14*shade} ${68-13*shade}% ${72-47*shade}%)`;get('tea-stream').style.backgroundColor=`hsl(${47-14*shade} 65% ${65-40*shade}%)`;get('strength-fill').style.width=`${Math.min(100,10+status.actions*1.5)}%`;}
+    if(isTea){
+      const strength=teaStrength(status.actions);
+      const shade=Math.min(1,status.actions/60);
+      get('tea-strength').textContent=`${format(strength)}%`;
+      get('tea-liquid').style.backgroundColor=`hsl(${112-10*shade} ${48+8*shade}% ${76-26*shade}%)`;
+      get('tea-stream').style.backgroundColor=`hsl(${112-10*shade} ${42+10*shade}% ${72-30*shade}%)`;
+      get('strength-fill').style.width=`${Math.min(100,10+status.actions*1.5)}%`;
+      get('strength-fill').style.background=`linear-gradient(90deg,hsl(126 43% 74%), hsl(${116-8*shade} 52% ${48-14*shade}%))`;
+    }
   }
   function hit(mode,amount=1){
     if(disposed||ended||!round||!act(round,clock(),mode,amount))return false;

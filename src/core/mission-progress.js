@@ -1,5 +1,5 @@
-import {rounds} from '../data/minigames/mission01.js?v=0.0.12';
-import {MAX_ACTIONS} from './minigame.js?v=0.0.12';
+import {rounds} from '../data/minigames/mission01.js?v=0.0.13';
+import {MAX_ACTIONS} from './minigame.js?v=0.0.13';
 export function normalizeMission(value) {
   if (!value || typeof value !== 'object' || !Array.isArray(value.results)) return {results:[]};
   // 旧版の3ゲームセーブは先頭2件のみ引き継ぐ。

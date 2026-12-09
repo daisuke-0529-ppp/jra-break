@@ -78,3 +78,20 @@
 @media(prefers-reduced-motion:reduce){.tea-liquid,.tea-stream,.strength-track i{animation:none!important;transition:none!important;}}
 
 .mini-stage-caption {text-wrap:balance;line-break:strict;}
+
+/* 0.0.13: 実物写真に寄せた鉛筆・マークシート表示と、緑茶カラー調整。 */
+.supply-item{background:#fff;border:1px solid #cbd4dc;box-shadow:0 2px 0 #d8b87c;overflow:hidden;}
+.supply-photo-card{display:block;width:100%;height:100%;padding:4px;border-radius:6px;background:linear-gradient(180deg,#fffdfa,#fff7e9);}
+.supply-photo{display:block;width:100%;height:44px;object-fit:cover;border-radius:4px;}
+.supply-pencil .supply-photo{object-position:center 38%;}
+.supply-sheet .supply-photo{object-position:center center;}
+.drag-ghost .supply-photo-card{width:64px;height:52px;display:grid;place-items:center;box-shadow:0 6px 10px #0003;}
+.drag-ghost .supply-photo{width:100%;height:100%;object-fit:cover;}
+
+.tea-choice{background:#eef7d0;color:#2f5e12;border-color:#88ad3c;}
+.strong-choice{background:#57ab4f;color:#fff;border-color:#2b7136;}
+.tea-stream{background:#95cd84;}
+.tea-liquid{background:#b6dc9a;}
+.strength-meter strong{color:#2b6d34;}
+.strength-track{background:#d9ebd0;}
+.strength-track i{background:linear-gradient(90deg,#bee1b0,#3d8b44);}

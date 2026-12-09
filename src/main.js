@@ -1,17 +1,17 @@
-import {miniGamePage,mountMiniGame} from './components/minigame.js?v=0.0.12';
-import {rounds} from './data/minigames/mission01.js?v=0.0.12';
-import {normalizeMission} from './core/mission-progress.js?v=0.0.12';
-import { mountNovel } from './components/novel.js?v=0.0.12';
-import { createState } from './core/state.js?v=0.0.12';
-import { startRouter, navigate } from './core/router.js?v=0.0.12';
-import { layout } from './components/layout.js?v=0.0.12';
-import { titlePage } from './pages/title.js?v=0.0.12';
-import { settingsPage } from './pages/settings.js?v=0.0.12';
-import { counterPage } from './pages/counter.js?v=0.0.12';
-import { prologuePage } from './chapters/prologue/page.js?v=0.0.12';
-import { mission01Page } from './chapters/chapter01/mission01/page.js?v=0.0.12';
-import { mission02Page } from './chapters/chapter01/mission02/page.js?v=0.0.12';
-const VERSION = '0.0.12';
+import {miniGamePage,mountMiniGame} from './components/minigame.js?v=0.0.13';
+import {rounds} from './data/minigames/mission01.js?v=0.0.13';
+import {normalizeMission} from './core/mission-progress.js?v=0.0.13';
+import { mountNovel } from './components/novel.js?v=0.0.13';
+import { createState } from './core/state.js?v=0.0.13';
+import { startRouter, navigate } from './core/router.js?v=0.0.13';
+import { layout } from './components/layout.js?v=0.0.13';
+import { titlePage } from './pages/title.js?v=0.0.13';
+import { settingsPage } from './pages/settings.js?v=0.0.13';
+import { counterPage } from './pages/counter.js?v=0.0.13';
+import { prologuePage } from './chapters/prologue/page.js?v=0.0.13';
+import { mission01Page } from './chapters/chapter01/mission01/page.js?v=0.0.13';
+import { mission02Page } from './chapters/chapter01/mission02/page.js?v=0.0.13';
+const VERSION = '0.0.13';
 let novelView = null;
 let miniView = null;
 const state = createState();
@@ -19,13 +19,19 @@ const app = document.getElementById('app');
 const pages = { title: titlePage, settings: settingsPage, counter: counterPage, prologue: prologuePage, mission01: mission01Page, 'mission01-after': prologuePage, mission02: mission02Page };
 const titles = { title: 'タイトル', settings: '設定', counter: '開発基盤テスト', prologue: '序章 俺の金を返せ', mission01: 'MISSION 01', 'mission01-after': '個人の力の限界', mission02: 'MISSION 02' };
 function applySettings() { document.documentElement.classList.toggle('large-text', state.settings.largeText); }
+function mission01Unlocked(story) {
+  return !!story && (story.route === 'mission01' || story.route === 'mission01-after' || story.route === 'mission02' || (story.scenarioId === 'prologue' && story.completed));
+}
 function render(route) {
   novelView?.dispose(); novelView = null;
   miniView?.dispose(); miniView = null;
   const storyRoutes = ['prologue','mission01','mission01-after','mission02'];
   if (storyRoutes.includes(route) && state.story?.route !== route) {
-    const target = state.story?.route || 'title';
-    navigate(target, true); route = target;
+    const canOpenMission01 = route === 'mission01' && mission01Unlocked(state.story);
+    if (!canOpenMission01) {
+      const target = state.story?.route || 'title';
+      navigate(target, true); route = target;
+    }
   }
   applySettings();
   app.innerHTML = layout(pages[route](state), VERSION);
@@ -59,7 +65,7 @@ app.addEventListener('click', event => {
       if (state.enterMission02()) navigate('mission02');
       break;
     case 'mini-start': {
-      if (miniView || state.story?.route !== 'mission01') break;
+      if (miniView || !mission01Unlocked(state.story)) break;
       const index=normalizeMission(state.story.mission).results.length;
       const spec=rounds[index];
       if (!spec) break;
