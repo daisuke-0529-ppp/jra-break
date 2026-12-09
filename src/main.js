@@ -1,3 +1,4 @@
+import { mountNovel } from './components/novel.js';
 import { createState } from './core/state.js';
 import { startRouter, navigate } from './core/router.js';
 import { layout } from './components/layout.js';
@@ -5,16 +6,19 @@ import { titlePage } from './pages/title.js';
 import { settingsPage } from './pages/settings.js';
 import { counterPage } from './pages/counter.js';
 import { prologuePage } from './chapters/prologue/page.js';
-const VERSION = '0.0.4';
+const VERSION = '0.0.6';
+let novelView = null;
 const state = createState();
 const app = document.getElementById('app');
 const pages = { title: titlePage, settings: settingsPage, counter: counterPage, prologue: prologuePage };
 const titles = { title: 'タイトル', settings: '設定', counter: '開発基盤テスト', prologue: '序章 俺の金を返せ' };
 function applySettings() { document.documentElement.classList.toggle('large-text', state.settings.largeText); }
 function render(route) {
+  novelView?.dispose(); novelView = null;
   if (route === 'prologue' && !state.story) { navigate('title', true); route = 'title'; }
   applySettings();
   app.innerHTML = layout(pages[route](state), VERSION);
+  if (route === 'prologue') novelView = mountNovel(app, state.story);
   document.title = `打倒JRA | ${titles[route]}`;
   document.getElementById('main-content').focus({ preventScroll: true });
   window.scrollTo(0, 0);
@@ -27,6 +31,13 @@ app.addEventListener('click', event => {
       if ((state.story || state.errors.story) && !window.confirm('ストーリーを最初から始めますか？ 現在のストーリー保存データは上書きされます。')) return;
       state.start(); navigate('prologue'); break;
     case 'continue': if (state.story) navigate(state.story.route); break;
+    case 'novel-next':
+      if (!state.story || state.story.completed || !novelView) break;
+      if (!novelView.revealIfTyping()) { state.advanceNovel(); render('prologue'); }
+      break;
+    case 'novel-skip':
+      if (state.story && !state.story.completed && window.confirm('このストーリーを最後までスキップしますか？')) { state.skipNovel(); render('prologue'); }
+      break;
     case 'increment': {
       const message = state.increment();
       document.getElementById('count').textContent = String(state.counter);

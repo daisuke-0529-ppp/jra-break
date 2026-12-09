@@ -1,0 +1,32 @@
+// DOMやlocalStorageに依存しないノベル進行処理。
+import { getScenario } from '../data/scenarios/index.js';
+export function initialStory(scenarioId = 'prologue') {
+  const scenario = getScenario(scenarioId);
+  if (!scenario?.scenes.length) throw new Error('Unknown or empty scenario');
+  return { version: 1, route: scenario.route, scenarioId, sceneId: scenario.scenes[0].id, completed: false };
+}
+export function normalizeStory(value) {
+  if (!value || typeof value !== 'object' || value.version !== 1) return null;
+  // 0.0.4/0.0.5 の旧セーブは序章の先頭に引き継ぐ。
+  if (value.route === 'prologue' && !('scenarioId' in value) && !('sceneId' in value) && !('completed' in value)) return initialStory();
+  const scenario = getScenario(value.scenarioId);
+  if (!scenario || value.route !== scenario.route || typeof value.completed !== 'boolean') return null;
+  const index = scenario.scenes.findIndex(s => s.id === value.sceneId);
+  if (index < 0 || (value.completed && index !== scenario.scenes.length - 1)) return null;
+  return { version: 1, route: scenario.route, scenarioId: scenario.id, sceneId: value.sceneId, completed: value.completed };
+}
+export function storyPosition(story) {
+  const scenario = getScenario(story.scenarioId);
+  const index = scenario.scenes.findIndex(s => s.id === story.sceneId);
+  return { scenario, scene: scenario.scenes[index], index, total: scenario.scenes.length };
+}
+export function advanceStory(story) {
+  if (story.completed) return story;
+  const { scenario, index, total } = storyPosition(story);
+  return index + 1 < total ? { ...story, sceneId: scenario.scenes[index + 1].id } : finishStory(story);
+}
+export function finishStory(story) {
+  if (story.completed) return story;
+  const { scenario, total } = storyPosition(story);
+  return { ...story, sceneId: scenario.scenes[total - 1].id, completed: true };
+}

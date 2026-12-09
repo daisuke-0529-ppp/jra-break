@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 168" fill="none">
+<!-- Original comic-style mascot illustration. No official logos. -->
+<defs><pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#fff" opacity=".8"/></pattern></defs>
+<path d="M16 150 63 33 98 43 103 7 139 32 170 4 192 39 234 10 249 44 300 19 300 57 348 56 326 91 355 113 308 144 311 166H34Z" fill="#ffda54"/>
+<path d="M16 150 63 33 98 43 103 7 139 32 170 4 192 39 234 10 249 44 300 19 300 57 348 56 326 91 355 113 308 144 311 166H34Z" fill="url(#dots)"/>
+<g stroke="#203654" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<!-- scattered fictional tickets -->
+<g transform="translate(30 50) rotate(-18)"><rect width="67" height="39" rx="3" fill="#fff"/><path d="M7 9h51M7 17h51M7 26h22" stroke="#6c9dcc" stroke-width="2"/><path d="m43 23 12 10m0-10L43 33" stroke="#e95e3c"/></g>
+<g transform="translate(277 24) rotate(17)"><rect width="50" height="30" rx="3" fill="#fff"/><path d="M7 8h34M7 15h34" stroke="#6c9dcc" stroke-width="2"/><path d="m29 19 10 7m0-7-10 7" stroke="#e95e3c"/></g>
+<!-- jacket and neck -->
+<path d="M98 166c3-31 26-47 60-49h42c35 4 55 21 62 49" fill="#3d82d0"/>
+<path d="M159 113v19l22 17 21-17v-19" fill="#ffcf9f"/>
+<path d="m143 124 38 25-17 17h-25l-10-34m88-8-36 25 17 17h26l9-34" fill="#f7fafc"/>
+<!-- head -->
+<path d="M128 55c-13-5-17 8-13 20 3 9 8 13 15 13 6 29 25 42 50 42 26 0 45-14 52-42 10 0 15-7 16-16 2-11-5-17-13-15l-6-27-89-4Z" fill="#ffcf9f"/>
+<!-- hair -->
+<path d="M125 62c-7-15-3-29 3-36l-15-4 28-9-1-12 28 12 13-11 17 12 26-5-5 13 22 9-8 30-10 4-5-20-16 10-14-16-22 15-7-13-19 19-6 4Z" fill="#493a35"/>
+<path d="m137 32 14-9m42 0 14 6" stroke="#876451" stroke-width="3"/>
+<!-- determined brows/eyes -->
+<path d="m143 66 24 8m51-8-24 8" stroke-width="5"/>
+<path d="M145 79q11-7 22 1v9q-11 8-22-1Zm49 1q11-8 22-1v9q-11 9-22 1Z" fill="#fff" stroke-width="2.5"/>
+<ellipse cx="158" cy="84" rx="4" ry="7" fill="#203654" stroke="none"/><ellipse cx="203" cy="84" rx="4" ry="7" fill="#203654" stroke="none"/>
+<path d="m181 85-4 9 5 2" stroke-width="2.5"/>
+<path d="M164 105q17-9 35 0l-4 13h-28Z" fill="#ad4437"/><path d="M167 106h28l-2 5h-24Z" fill="#fff" stroke="none"/>
+<path d="m138 98 6-2m72 2 6 2" stroke="#e9856b" stroke-width="3"/>
+<!-- raised fist -->
+<path d="m243 157 16-34 19 6-4 37" fill="#3d82d0"/><path d="M256 127c-9-9-6-22-1-25l4-15c2-7 9-5 10 1l-1 9 4-6c3-5 9-2 9 3 5-3 10 0 10 6 6 1 7 6 5 11l-13 23Z" fill="#ffcf9f"/><path d="m265 100 5 6m10-9-4 12m11-7-5 11" stroke-width="2.5"/>
+<!-- wallet -->
+<g transform="translate(51 115) rotate(-12)"><path d="M0 8 15 0h48v34H0Z" fill="#995b3b"/><rect x="0" y="8" width="68" height="35" rx="4" fill="#b77b53"/><path d="M47 18h25v14H47Z" fill="#e5ad65"/><circle cx="55" cy="25" r="2" fill="#203654" stroke="none"/></g>
+</g>
+<g fill="#e95738"><path d="m75 21 7-13 4 16 12-3-5 12-18-3Z"/><path d="m309 83 6-14 5 12 14-1-7 11-15 1Z"/></g>
+<g stroke="#203654" stroke-width="3" stroke-linecap="round"><path d="m22 101 13-7m-9 20 15-3m272 12 16 5m-11-16 18 2"/></g>
+</svg>

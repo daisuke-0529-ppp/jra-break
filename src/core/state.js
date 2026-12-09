@@ -1,10 +1,11 @@
+import { normalizeStory, advanceStory, finishStory } from './novel.js';
 import { read, write, COUNTER_KEY, STORY_KEY, SETTINGS_KEY, isCount, isStory, isSettings, newStory } from './save.js';
 export function createState(storage) {
   const counter = read(COUNTER_KEY, isCount, 0, storage);
   const story = read(STORY_KEY, isStory, null, storage);
   const settings = read(SETTINGS_KEY, isSettings, { largeText: false }, storage);
   return {
-    counter: counter.value, story: story.value, settings: settings.value,
+    counter: counter.value, story: normalizeStory(story.value), settings: settings.value,
     errors: { counter: counter.error, story: story.error, settings: settings.error },
     increment() {
       if (this.counter === Number.MAX_SAFE_INTEGER) return '数字の上限に達しました。';
@@ -14,6 +15,16 @@ export function createState(storage) {
     },
     start() {
       this.story = newStory();
+      this.errors.story = !write(STORY_KEY, this.story, storage);
+    },
+    advanceNovel() {
+      if (!this.story || this.story.completed) return;
+      this.story = advanceStory(this.story);
+      this.errors.story = !write(STORY_KEY, this.story, storage);
+    },
+    skipNovel() {
+      if (!this.story || this.story.completed) return;
+      this.story = finishStory(this.story);
       this.errors.story = !write(STORY_KEY, this.story, storage);
     },
     setLargeText(value) {

@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { initialStory, normalizeStory, storyPosition, advanceStory, finishStory } from '../src/core/novel.js';
+import { createState } from '../src/core/state.js';
+import { STORY_KEY, COUNTER_KEY } from '../src/core/save.js';
+import { novelPage } from '../src/components/novel.js';
+const memory = (initial={}) => { const data=new Map(Object.entries(initial)); return {getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)}; };
+test('old story save migrates to first scene and retains counter',()=>{const s=memory({[STORY_KEY]:'{"version":1,"route":"prologue"}',[COUNTER_KEY]:'150'});const a=createState(s);assert.equal(a.story.sceneId,'weekend');a.advanceNovel();const b=createState(s);assert.equal(b.story.sceneId,'hope');assert.equal(b.counter,150);});
+test('each advance persists scene and reload resumes it',()=>{const s=memory();const a=createState(s);a.start();for(let i=0;i<5;i++){a.advanceNovel();assert.deepEqual(createState(s).story,a.story);}assert.equal(a.story.sceneId,'realization');});
+test('every scene has a unique stable id; last advance completes only once',()=>{let story=initialStory();const {scenario,total}=storyPosition(story);assert.equal(new Set(scenario.scenes.map(s=>s.id)).size,total);for(let i=1;i<total;i++){story=advanceStory(story);assert.equal(story.completed,false);assert.equal(storyPosition(story).index,i);}story=advanceStory(story);assert.equal(story.completed,true);assert.deepEqual(advanceStory(story),story);});
+test('skip stores completion and resumes completed state',()=>{const s=memory();const a=createState(s);a.start();a.skipNovel();assert.deepEqual(createState(s).story,finishStory(initialStory()));assert.match(novelPage(a),/STORY CLEAR/);});
+test('new game after completion resets scene',()=>{const s=memory();const a=createState(s);a.start();a.skipNovel();a.start();assert.deepEqual(createState(s).story,initialStory());});
+test('invalid scenario, scene or completion are rejected',()=>{const s=initialStory();for(const patch of [{scenarioId:'unknown'},{sceneId:'nope'},{completed:true},{route:'counter'},{completed:1}])assert.equal(normalizeStory({...s,...patch}),null);});
+test('failed novel save leaves in-memory progress and reports error',()=>{const s={getItem(){return null},setItem(){throw Error()}};const a=createState(s);a.start();a.advanceNovel();assert.equal(a.story.sceneId,'hope');assert.equal(a.errors.story,true);a.skipNovel();assert.equal(a.story.completed,true);assert.equal(a.errors.story,true);});
+test('render contains progress, text and character only for intended scenes',()=>{const a=createState(memory());a.start();assert.match(novelPage(a),/1 \/ 9/);assert.doesNotMatch(novelPage(a),/novel-character/);for(let i=0;i<5;i++)a.advanceNovel();assert.match(novelPage(a),/novel-character/);assert.match(novelPage(a),/俺たちの金/);});

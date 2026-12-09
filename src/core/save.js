@@ -1,3 +1,4 @@
+import { initialStory, normalizeStory } from './novel.js';
 // カウンターの保存キーは旧版から変更しない。
 export const COUNTER_KEY = 'datou-jra:counter:v1';
 export const STORY_KEY = 'datou-jra:story:v1';
@@ -16,6 +17,6 @@ export function write(key, value, storage) {
   catch { return false; }
 }
 export const isCount = v => Number.isSafeInteger(v) && v >= 0;
-export const isStory = v => v !== null && typeof v === 'object' && v.version === 1 && v.route === 'prologue';
+export const isStory = v => normalizeStory(v) !== null;
 export const isSettings = v => v !== null && typeof v === 'object' && typeof v.largeText === 'boolean';
-export const newStory = () => ({ version: 1, route: 'prologue' });
+export const newStory = () => initialStory();

@@ -1,0 +1,30 @@
+/* 共通ノベル画面。タイトルと同じ青・オレンジ、スマホ縦画面優先。 */
+.novel-page { max-width:560px; margin:auto; padding:17px 16px 24px; }
+.novel-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
+.novel-heading h1 { margin:0; font-size:1.4rem; line-height:1.35; }
+.novel-skip { min-height:44px; padding:6px 13px; border:1px solid #adc2db; border-radius:6px; background:#fff; color:var(--blue-dark); font-weight:700; font-size:.8rem; cursor:pointer; }
+.novel-progress { display:flex; gap:8px; align-items:center; color:var(--muted); font-size:.72rem; margin:0 0 12px; font-variant-numeric:tabular-nums; }
+.novel-progress progress { flex:1; min-width:0; height:8px; accent-color:var(--blue); }
+.novel-stage { position:relative; isolation:isolate; overflow:hidden; min-height:150px; aspect-ratio:2/1; border:1px solid #cad9e9; border-radius:8px 8px 0 0; display:grid; place-items:center; }
+.scene-day { background:#e7f3fd; }
+.scene-evening { background:#ffe8c7; }
+.scene-resolve { background:#fff0bd; }
+.novel-background { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-1; }
+.novel-location { position:absolute; top:10px; left:10px; color:#fff; background:#174778; border-radius:3px; padding:3px 8px; font-size:.72rem; font-weight:700; z-index:2; }
+.novel-stage-caption { color:#58738d; font-size:1.2rem; font-weight:800; letter-spacing:.16em; }
+.novel-character { display:block; width:min(90%,360px); max-height:100%; object-fit:contain; align-self:end; margin-top:20px; }
+.novel-dialogue { position:relative; border:2px solid #a5bfdc; border-radius:0 0 8px 8px; background:#fff; padding:11px 13px 8px; }
+.novel-speaker { display:inline-block; background:var(--blue); color:white; padding:2px 12px; font-size:.8rem; font-weight:800; border-radius:4px; }
+.novel-text-button { display:block; width:100%; text-align:left; min-height:7.5em; font-size:1rem; line-height:1.85; padding:10px 0 5px; border:0; background:none; color:var(--ink); white-space:pre-wrap; overflow-wrap:anywhere; cursor:pointer; }
+.novel-dialogue-footer { display:flex; justify-content:space-between; color:var(--blue-dark); font-size:.72rem; font-weight:700; }
+.novel-next { margin-top:14px; }
+.novel-home { display:block; text-align:center; margin-top:8px; padding:8px; font-size:.84rem; }
+.novel-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+.novel-complete { border:2px solid #a5bfdc; padding:22px 15px; text-align:center; background:#eff7ff; border-radius:8px; margin-bottom:12px; }
+.complete-label { display:inline-block; font-weight:900; color:white; background:var(--orange); padding:4px 16px; border-radius:4px; margin:0; }
+.novel-complete h2 { font-size:1.8rem; margin:12px 0 6px; color:var(--blue-dark); }
+.next-mission { background:white; border:1px solid #a5bfdc; padding:12px; text-align:left; border-radius:5px; }
+.next-mission span { display:block; color:var(--orange); font-size:.75rem; font-weight:800; }
+.next-mission strong { font-size:1.15rem; }
+.next-mission p { font-size:.8rem; margin:5px 0 0; color:var(--muted); }
+@media(max-width:350px) { .novel-page { padding-inline:12px; } .novel-heading h1 { font-size:1.2rem; } }
