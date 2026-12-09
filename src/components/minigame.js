@@ -1,5 +1,5 @@
-import {rounds} from '../data/minigames/mission01.js';
-import {createRound,roundStatus,act,DURATION,insideDrop,teaStrength} from '../core/minigame.js';
+import {rounds} from '../data/minigames/mission01.js?v=0.0.12';
+import {createRound,roundStatus,act,DURATION,insideDrop,teaStrength} from '../core/minigame.js?v=0.0.12';
 const format=n=>n.toLocaleString('ja-JP');
 const pencilArt='<span class="pencil-art" aria-hidden="true"><i></i></span>';
 const sheetArt='<span class="sheet-art" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';

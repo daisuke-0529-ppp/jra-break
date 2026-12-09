@@ -1,7 +1,7 @@
-import { rounds } from '../data/minigames/mission01.js';
-import { appendResult, normalizeMission } from './mission-progress.js';
-import { initialStory, normalizeStory, advanceStory, finishStory } from './novel.js';
-import { read, write, COUNTER_KEY, STORY_KEY, SETTINGS_KEY, isCount, isStory, isSettings, newStory } from './save.js';
+import { rounds } from '../data/minigames/mission01.js?v=0.0.12';
+import { appendResult, normalizeMission } from './mission-progress.js?v=0.0.12';
+import { initialStory, normalizeStory, advanceStory, finishStory } from './novel.js?v=0.0.12';
+import { read, write, COUNTER_KEY, STORY_KEY, SETTINGS_KEY, isCount, isStory, isSettings, newStory } from './save.js?v=0.0.12';
 export function createState(storage) {
   const counter = read(COUNTER_KEY, isCount, 0, storage);
   const story = read(STORY_KEY, isStory, null, storage);

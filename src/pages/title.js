@@ -1,4 +1,4 @@
-import { storyPosition } from '../core/novel.js';
+import { storyPosition } from '../core/novel.js?v=0.0.12';
 export function titlePage(state) {
   const position = state.story ? storyPosition(state.story) : null;
   const progress = position ? (state.story.route === 'mission02' ? 'MISSION 02　権力を持て' : state.story.route === 'mission01-after' ? `MISSION 01 後日談（${position.index+1}/${position.total}）` : state.story.route === 'mission01' ? 'MISSION 01　JRAに損させろ' : state.story.completed ? '序章 クリア済み' : `序章　俺の金を返せ（${position.index+1}/${position.total}）`) : 'セーブデータがありません';
