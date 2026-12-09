@@ -1,3 +1,4 @@
+import { appendResult } from './mission-progress.js';
 import { normalizeStory, advanceStory, finishStory } from './novel.js';
 import { read, write, COUNTER_KEY, STORY_KEY, SETTINGS_KEY, isCount, isStory, isSettings, newStory } from './save.js';
 export function createState(storage) {
@@ -31,6 +32,20 @@ export function createState(storage) {
       if (!this.story?.completed || this.story.scenarioId !== 'prologue') return false;
       this.story = { ...this.story, route: 'mission01' };
       this.errors.story = !write(STORY_KEY, this.story, storage);
+      return true;
+    },
+    recordRound(id, actions) {
+      if (!this.story?.completed || this.story.route !== 'mission01') return false;
+      const mission = appendResult(this.story.mission,id,actions);
+      if (!mission) return false;
+      this.story = {...this.story, mission};
+      this.errors.story = !write(STORY_KEY,this.story,storage);
+      return true;
+    },
+    retryMission() {
+      if (this.story?.route !== 'mission01') return false;
+      this.story = {...this.story,mission:{results:[]}};
+      this.errors.story = !write(STORY_KEY,this.story,storage);
       return true;
     },
     setLargeText(value) {

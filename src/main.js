@@ -1,3 +1,6 @@
+import {miniGamePage,mountMiniGame} from './components/minigame.js';
+import {rounds} from './data/minigames/mission01.js';
+import {normalizeMission} from './core/mission-progress.js';
 import { mountNovel } from './components/novel.js';
 import { createState } from './core/state.js';
 import { startRouter, navigate } from './core/router.js';
@@ -7,8 +10,9 @@ import { settingsPage } from './pages/settings.js';
 import { counterPage } from './pages/counter.js';
 import { prologuePage } from './chapters/prologue/page.js';
 import { mission01Page } from './chapters/chapter01/mission01/page.js';
-const VERSION = '0.0.8';
+const VERSION = '0.0.9';
 let novelView = null;
+let miniView = null;
 const state = createState();
 const app = document.getElementById('app');
 const pages = { title: titlePage, settings: settingsPage, counter: counterPage, prologue: prologuePage, mission01: mission01Page };
@@ -16,6 +20,7 @@ const titles = { title: 'タイトル', settings: '設定', counter: '開発基�
 function applySettings() { document.documentElement.classList.toggle('large-text', state.settings.largeText); }
 function render(route) {
   novelView?.dispose(); novelView = null;
+  miniView?.dispose(); miniView = null;
   if (route === 'prologue' && !state.story) { navigate('title', true); route = 'title'; }
   if (route === 'mission01' && (!state.story?.completed || state.story.route !== 'mission01')) { navigate('title', true); route = 'title'; }
   applySettings();
@@ -42,6 +47,23 @@ app.addEventListener('click', event => {
       break;
     case 'mission-enter':
       if (state.enterMission()) navigate('mission01');
+      break;
+    case 'mini-start': {
+      if (miniView || state.story?.route !== 'mission01') break;
+      const index=normalizeMission(state.story.mission).results.length;
+      const spec=rounds[index];
+      if (!spec) break;
+      app.innerHTML=layout(miniGamePage(spec,index),VERSION);
+      document.getElementById('main-content').focus({preventScroll:true});
+      window.scrollTo(0,0);
+      miniView=mountMiniGame(app,spec,actions=>{state.recordRound(spec.id,actions);render('mission01');});
+      break;
+    }
+    case 'mini-cancel':
+      if (miniView && window.confirm('このミニゲームを中断しますか？ 完了済みの結果は残ります。')) render('mission01');
+      break;
+    case 'mission-retry':
+      if (window.confirm('ミッション1の結果をリセットして再挑戦しますか？') && state.retryMission()) render('mission01');
       break;
     case 'increment': {
       const message = state.increment();

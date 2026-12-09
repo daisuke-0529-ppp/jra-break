@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createRound,roundStatus,act,swipeSteps} from '../src/core/minigame.js';
+import {appendResult,normalizeMission,missionTotal} from '../src/core/mission-progress.js';
+import {rounds} from '../src/data/minigames/mission01.js';
+import {createState} from '../src/core/state.js';
+const memory=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)}};
+test('countdown and exact 10 second deadline',()=>{const r=createRound(rounds[0],100);assert.equal(roundStatus(r,3099).phase,'countdown');assert.equal(roundStatus(r,3100).remaining,10000);assert.equal(roundStatus(r,13099).phase,'playing');assert.equal(roundStatus(r,13100).phase,'finished');assert.equal(roundStatus(r,13100).remaining,0);});
+test('no scoring outside active phase or with wrong mode',()=>{const r=createRound(rounds[0],0);assert.equal(act(r,2999,'tap'),false);assert.equal(act(r,3000,'swipe'),false);assert.equal(act(r,3000,'tap'),true);assert.equal(act(r,13000,'tap'),false);assert.equal(roundStatus(r,13001).score,2);});
+test('each round uses its own score and accepts zero result',()=>{let m=appendResult(undefined,'pencil',5);m=appendResult(m,'tea',0);m=appendResult(m,'paper',3);assert.equal(missionTotal(m),22);assert.equal(appendResult(m,'paper',3),null);});
+test('swipe distance and reversal',()=>{assert.deepEqual(swipeSteps(0,35),{anchor:0,steps:0});assert.deepEqual(swipeSteps(0,80),{anchor:72,steps:2});assert.deepEqual(swipeSteps(72,0),{anchor:0,steps:2});});
+test('swipe scoring and malformed input',()=>{const r=createRound(rounds[2],0);assert.equal(act(r,4000,'swipe',3),true);assert.equal(act(r,4000,'swipe',-1),false);assert.equal(act(r,4000,'swipe',1.5),false);assert.equal(roundStatus(r,4000).score,12);});
+test('round order and duplicate prevention',()=>{assert.equal(appendResult(undefined,'tea',1),null);const m=appendResult(undefined,'pencil',1);assert.equal(appendResult(m,'pencil',1),null);assert.equal(appendResult(m,'tea',1).results.length,2);});
+test('stored scores recalculated and invalid results dropped',()=>{const m=normalizeMission({results:[{id:'pencil',actions:10,score:999},{id:'paper',actions:1}]});assert.deepEqual(m.results,[{id:'pencil',actions:10,score:20}]);});
+test('each completed round survives reload and restart clears results only',()=>{const s=memory();let a=createState(s);a.increment();a.start();assert.equal(a.recordRound('pencil',1),false);a.skipNovel();a.enterMission();assert.equal(a.recordRound('pencil',8),true);a=createState(s);assert.equal(a.story.mission.results[0].score,16);assert.equal(a.recordRound('tea',2),true);assert.equal(a.recordRound('paper',3),true);a=createState(s);assert.equal(missionTotal(a.story.mission),34);assert.equal(a.retryMission(),true);assert.equal(createState(s).story.mission.results.length,0);assert.equal(a.counter,1);});
+test('invalid amounts cannot be committed',()=>{assert.equal(appendResult(undefined,'pencil',10001),null);assert.equal(appendResult(undefined,'pencil',-1),null);});

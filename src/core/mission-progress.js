@@ -1,0 +1,19 @@
+import {rounds} from '../data/minigames/mission01.js';
+import {MAX_ACTIONS} from './minigame.js';
+export function normalizeMission(value) {
+  if (!value || typeof value !== 'object' || !Array.isArray(value.results) || value.results.length>rounds.length) return {results:[]};
+  const results=[];
+  for (const [i,r] of value.results.entries()) {
+    const spec=rounds[i];
+    if (!r || r.id!==spec.id || !Number.isSafeInteger(r.actions) || r.actions<0 || r.actions>MAX_ACTIONS) break;
+    results.push({id:spec.id,actions:r.actions,score:r.actions*spec.unit});
+  }
+  return {results};
+}
+export function appendResult(mission,id,actions) {
+  const clean=normalizeMission(mission);
+  const spec=rounds[clean.results.length];
+  if (!spec || spec.id!==id || !Number.isSafeInteger(actions) || actions<0 || actions>MAX_ACTIONS) return null;
+  return {results:[...clean.results,{id,actions,score:actions*spec.unit}]};
+}
+export const missionTotal = mission => normalizeMission(mission).results.reduce((sum,r)=>sum+r.score,0);

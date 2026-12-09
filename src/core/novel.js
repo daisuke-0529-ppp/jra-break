@@ -1,3 +1,4 @@
+import { normalizeMission } from './mission-progress.js';
 // DOMやlocalStorageに依存しないノベル進行処理。
 import { getScenario } from '../data/scenarios/index.js';
 export function initialStory(scenarioId = 'prologue') {
@@ -15,7 +16,7 @@ export function normalizeStory(value) {
   if (value.route !== scenario.route && !missionRoute) return null;
   const index = scenario.scenes.findIndex(s => s.id === value.sceneId);
   if (index < 0 || (value.completed && index !== scenario.scenes.length - 1)) return null;
-  return { version: 1, route: missionRoute ? 'mission01' : scenario.route, scenarioId: scenario.id, sceneId: value.sceneId, completed: value.completed };
+  return { version: 1, route: missionRoute ? 'mission01' : scenario.route, scenarioId: scenario.id, sceneId: value.sceneId, completed: value.completed, ...(missionRoute && value.mission ? {mission:normalizeMission(value.mission)} : {}) };
 }
 export function storyPosition(story) {
   const scenario = getScenario(story.scenarioId);
