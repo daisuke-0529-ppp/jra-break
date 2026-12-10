@@ -1,5 +1,5 @@
-import {LIMIT,TARGET,HORSES,ACTIONS} from '../data/training/horse.js?v=0.0.31';
-import {regularEstimate} from './international.js?v=0.0.31';
+import {LIMIT,TARGET,HORSES,ACTIONS} from '../data/training/horse.js?v=0.0.33';
+import {regularEstimate} from './international.js?v=0.0.33';
 const clamp=n=>Math.max(0,Math.min(100,n));
 export function newTraining(b,g){if(b?.phase!=='complete'||g?.phase!=='complete')return null;return {phase:'select',horse:null,name:'',week:0,cash:g.cash,initialCash:g.cash,condition:g.condition,fame:g.fame,domesticSponsor:g.domesticSponsor,research:0,fatigue:0,sponsor:false,history:[],stats:null,regular:[],trials:[],spending:0,signing:0};}
 export function cleanHorseName(name){if(typeof name!=='string')return null;const n=name.trim();return n&&Array.from(n).length<=16&&!/[<>\u0000-\u001f\u007f]/u.test(n)?n:null;}

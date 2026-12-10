@@ -1,7 +1,7 @@
-import {ACTIONS,GOALS,WEEKS,PROJECT_NAME} from '../../../data/projects/world-racing.js?v=0.0.31';
-import {newProject,canProjectAct,canSubmit,impactEstimate} from '../../../core/project.js?v=0.0.31';
-import {mission03Intro} from '../../../data/scenarios/mission03-intro.js?v=0.0.31';
-import {novelPage} from '../../../components/novel.js?v=0.0.31';
+import {ACTIONS,GOALS,WEEKS,PROJECT_NAME} from '../../../data/projects/world-racing.js?v=0.0.33';
+import {newProject,canProjectAct,canSubmit,impactEstimate} from '../../../core/project.js?v=0.0.33';
+import {mission03Intro} from '../../../data/scenarios/mission03-intro.js?v=0.0.33';
+import {novelPage} from '../../../components/novel.js?v=0.0.33';
 const fmt=n=>n.toLocaleString('ja-JP');
 export function introStory(story){const p=story.project||newProject(), scenes=mission03Intro.scenes;return {scenarioId:mission03Intro.id,sceneId:scenes[Math.min(p.introIndex,scenes.length-1)].id,completed:p.introIndex===scenes.length};}
 const nav=state=>`<nav class="election-nav"><a class="menu-button secondary compact" href="#/minigames">ミニゲームで息抜き<span>›</span></a><a class="menu-button secondary compact" href="#/title">タイトルに戻る<span>›</span></a></nav><p class="save-note" role="status">${state.errors.story?'自動保存できませんでした。':'進行状況は自動保存されています。'}</p><p class="mini-fiction">架空の政策・議会・経済効果のゲームモデルです。</p>`;

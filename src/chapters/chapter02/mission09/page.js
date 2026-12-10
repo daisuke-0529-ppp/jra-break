@@ -1,8 +1,8 @@
-import {escapeName} from '../mission08/page.js?v=0.0.31';
-import {horseArt} from '../../../components/horse-art.js?v=0.0.31';
-import {HORSES,LABELS} from '../../../data/training/horse.js?v=0.0.31';
-import {ACTIONS,JOCKEYS,TACTICS,RIVALS,LIMIT,ENTRY_COST} from '../../../data/racing/arc.js?v=0.0.31';
-import {arcCan,arcReady,arcCost,newArc} from '../../../core/arc.js?v=0.0.31';
+import {escapeName} from '../mission08/page.js?v=0.0.33';
+import {horseArt} from '../../../components/horse-art.js?v=0.0.33';
+import {HORSES,LABELS} from '../../../data/training/horse.js?v=0.0.33';
+import {ACTIONS,JOCKEYS,TACTICS,RIVALS,LIMIT,ENTRY_COST} from '../../../data/racing/arc.js?v=0.0.33';
+import {arcCan,arcReady,arcCost,newArc} from '../../../core/arc.js?v=0.0.33';
 const yen=n=>`${n.toLocaleString('ja-JP')}万円`;
 export const raceTime=n=>`${Math.floor(n/6000)}:${String(Math.floor(n/100)%60).padStart(2,'0')}.${String(n%100).padStart(2,'0')}`;
 const action=(a,b,c)=>`<button class="ops-command" data-action="arc-act" data-command="${c.id}" ${arcCan(a,b,c.id)?'':'disabled'}><span class="ops-icon">${c.icon}</span><span><b>${c.name}</b><small>${c.desc}</small><small>${c.cost?'費用 '+yen(c.cost):'費用なし'}</small></span><span>›</span></button>`;

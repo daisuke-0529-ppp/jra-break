@@ -1,6 +1,6 @@
-import {ACTIONS,EVENTS,LIMIT,TARGET} from '../../../data/operations/crisis.js?v=0.0.31';
-import {newCrisis,crisisEstimate,crisisCan,crisisReady,crisisEvent} from '../../../core/crisis.js?v=0.0.31';
-import {escapeName} from '../../chapter02/mission08/page.js?v=0.0.31';
+import {ACTIONS,EVENTS,LIMIT,TARGET} from '../../../data/operations/crisis.js?v=0.0.33';
+import {newCrisis,crisisEstimate,crisisCan,crisisReady,crisisEvent} from '../../../core/crisis.js?v=0.0.33';
+import {escapeName} from '../../chapter02/mission08/page.js?v=0.0.33';
 const fmt=n=>n.toLocaleString('ja-JP'),yen=n=>`${fmt(n)}万円`,signed=n=>`${n>=0?'+':''}${yen(n)}`;
 const labels={month:'経営期間（月）',independence:'独自開催準備',staff:'人材体制',condition:'馬場状態',council:'議会信任',streak:'連続黒字（月）',cash:'運営資金（万円）',ownShare:'独自開催収入比率（%）'};
 const row=(n,v)=>`<div><span>${n}</span><b>${v}</b></div>`;

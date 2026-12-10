@@ -1,5 +1,5 @@
-import {WEEKS,TRUST_TARGET,READY_TARGET,NEGOTIATION,EVENTS} from '../../../data/operations/invitation.js?v=0.0.31';
-import {newOperations,eligible,eventEstimate} from '../../../core/operations.js?v=0.0.31';
+import {WEEKS,TRUST_TARGET,READY_TARGET,NEGOTIATION,EVENTS} from '../../../data/operations/invitation.js?v=0.0.33';
+import {newOperations,eligible,eventEstimate} from '../../../core/operations.js?v=0.0.33';
 const fmt=n=>n.toLocaleString('ja-JP');
 const yen=n=>`${fmt(n)}万円`;
 const bar=(n,v,t)=>`<div class="ops-meter"><div><b>${n}</b><strong>${v} / ${t}</strong></div><progress max="${t}" value="${Math.min(v,t)}"></progress></div>`;

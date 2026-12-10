@@ -1,4 +1,4 @@
-import {BUDGET,MONTHS,QUALITY,STAGES} from '../data/construction/longchamp.js?v=0.0.31';
+import {BUDGET,MONTHS,QUALITY,STAGES} from '../data/construction/longchamp.js?v=0.0.33';
 export const newConstruction=()=>({phase:'building',step:0,month:0,budget:0,quality:0,site:null,capacity:0,stables:0,history:[]});
 export function buildOptions(b){if(b?.phase!=='building')return [];return (STAGES[b.step]?.options||[]).filter(a=>a.id!=='tune'||!b.history.includes('tune')).map(a=>({...a,cost:a.id==='earth'?({hill:115,plain:75,urban:95}[b.site]??75):a.cost}));}
 export const canBuild=(b,a)=>!!a&&b?.phase==='building'&&b.budget>=a.cost&&b.month+a.time<=MONTHS&&(a.id!=='inspect'||b.quality>=QUALITY);

@@ -1,4 +1,4 @@
-import {ACTIONS,LIMIT,TARGET,PAYOUT,ENDING} from '../data/operations/finale.js?v=0.0.31';
+import {ACTIONS,LIMIT,TARGET,PAYOUT,ENDING} from '../data/operations/finale.js?v=0.0.33';
 const cap=n=>Math.max(0,Math.min(100,n));
 export function newFinale(d){if(d?.phase!=='complete'||!d.ledger?.length)return null;return {phase:'active',turn:0,cash:d.cash,initialCash:d.cash,support:d.metrics.support,politics:d.metrics.politics,draft:0,audit:0,reserve:0,operatingProfit:Math.max(0,d.ledger.at(-1).profit),history:[],ledger:[],ending:0,paid:0};}
 export function finaleReady(s){return s?.phase==='active'&&Object.entries(TARGET).every(([k,v])=>s[k]>=v);}

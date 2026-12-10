@@ -1,7 +1,7 @@
-import {ACTIONS,LIMIT,TARGET,PRINCIPAL,INTEREST,YEARS,INTEREST_RATE,PAYOUT,ENDING} from '../../../data/operations/finale.js?v=0.0.31';
-import {finaleCan,finaleReady} from '../../../core/finale.js?v=0.0.31';
-import {chapterContents} from '../../../components/chapters.js?v=0.0.31';
-import {dominanceCompare} from '../../../core/dominance.js?v=0.0.31';
+import {ACTIONS,LIMIT,TARGET,PRINCIPAL,INTEREST,YEARS,INTEREST_RATE,PAYOUT,ENDING} from '../../../data/operations/finale.js?v=0.0.33';
+import {finaleCan,finaleReady} from '../../../core/finale.js?v=0.0.33';
+import {chapterContents} from '../../../components/chapters.js?v=0.0.33';
+import {dominanceCompare} from '../../../core/dominance.js?v=0.0.33';
 const fmt=n=>n.toLocaleString('ja-JP'),yen=n=>fmt(n)+'円',man=n=>fmt(n)+'万円';
 const names={support:'改革へのファン支持',politics:'政治的影響力',draft:'制度改革案',audit:'独立監査',reserve:'還元基金（万円）',cash:'運営資金（万円）'};
 const row=(n,v)=>`<div><span>${n}</span><b>${v}</b></div>`;

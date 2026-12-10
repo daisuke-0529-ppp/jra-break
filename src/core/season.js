@@ -1,4 +1,4 @@
-import {LIMIT,TARGET,PLANS,GRADE} from '../data/operations/season.js?v=0.0.31';
+import {LIMIT,TARGET,PLANS,GRADE} from '../data/operations/season.js?v=0.0.33';
 const clamp=n=>Math.max(0,Math.min(100,n));
 const sponsorIncome=s=>s==='national'?400:s==='local'?150:0;
 export function newSeason(b,o){if(b?.phase!=='complete'||o?.phase!=='complete')return null;return {phase:'active',month:0,cash:o.cash,initialCash:o.cash,fame:clamp(15+Math.floor(o.result.visitors/b.capacity*20)),trust:o.trust,condition:clamp(b.quality),visitors:0,days:0,profitable:0,sponsor:'none',maintained:false,advertised:false,history:[],ledger:[],signing:0,extraCosts:0};}

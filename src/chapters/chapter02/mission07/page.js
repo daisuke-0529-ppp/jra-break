@@ -1,5 +1,5 @@
-import {ACTIONS,LIMIT,PRIZES,TARGET,REGIONS} from '../../../data/operations/international.js?v=0.0.31';
-import {newInternational,worldCan,worldEstimate,regularEstimate,worldReady} from '../../../core/international.js?v=0.0.31';
+import {ACTIONS,LIMIT,PRIZES,TARGET,REGIONS} from '../../../data/operations/international.js?v=0.0.33';
+import {newInternational,worldCan,worldEstimate,regularEstimate,worldReady} from '../../../core/international.js?v=0.0.33';
 const fmt=n=>n.toLocaleString('ja-JP'),yen=n=>`${fmt(n)}万円`,signed=n=>`${n>=0?'+':''}${yen(n)}`;
 const names={trust:'JRAとの関係値',reputation:'国際評価',ready:'開催準備',foreign:'海外招待馬（頭）',regions:'招待地域数'};
 const row=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`;

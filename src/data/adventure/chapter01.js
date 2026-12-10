@@ -1,12 +1,15 @@
+import {prologue} from '../scenarios/prologue.js?v=0.0.33';
 // 文章と分岐を独立したデータにする。{{...}} はゲーム内設定の差し込み。
 const d=(mission,location,art,lines,next,extra={})=>({mission,location,art,lines,next,...extra});
 const hero=(text)=>['主人公',text]; const sec=text=>['秘書',text]; const chair=text=>['轟理事長',text]; const narr=text=>['ナレーション',text]; const staff=text=>['スタッフ',text]; const aide=text=>['JRA幹部',text];
 export const titles=['俺の金を返せ','JRAに損させろ','権力を持て','競馬ファンを味方にしろ','日本にロンシャンを作れ','JRAに媚を売れ','重賞を勝ち取れ','GⅠを新設せよ','最強の馬を育てろ','日本競馬の悲願を達成せよ','中央からの圧力に耐えろ','競馬経済圏を作れ','地方競馬を味方につけろ','競馬民に金を返せ','中央競馬を追い抜け','JRA信用金庫、満期を迎える'];
+const originalPrologue=prologue.scenes.map(({speaker,text})=>[speaker||'ナレーション',text]);
 export const scenes={
- 'p-loss':d(0,'日曜日・競馬場','loss',[narr('今週こそ勝つ。来週こそ取り返す。そう言い続けて、今日も最終レースが終わった。'),hero('ああああ！！ また預金してもうた！！'),hero('警備員はいっぱいおる。芝生は綺麗やし、照明もピカピカや。俺の家より快適やないか。')],'p-ledger'),
- 'p-ledger':d(0,'帰宅後・スマートフォン','loss',[hero('これ、全部俺の金ちゃうんか？'),hero('毎週預金してんのに、一向に引き出されへん。こんな信用金庫があってたまるか！')],'p-vow',{type:'ledger'}),
- 'p-vow':d(0,'逆襲の始まり','hero',[hero('許すまじ、JRA。利子つけて全部返してもらうぞ！'),narr('一人の競馬民による、壮大な取り立ての物語が始まる。')],'m1-plan',{effect:'rage',headline:'打倒JRA　逆襲開始！'}),
- 'm1-plan':d(1,'翌週・競馬場','hero',[hero('まずは小さな抵抗からや。俺にだってできることはある！'),narr('主人公は競馬場でささやかな抵抗を試す。ここからは架空のミニゲーム。')],'m1-mini'),
+ // 旧版の独白を改行も含めそのまま使用。場面IDはセーブ互換のため維持する。
+ 'p-loss':d(0,'ある週末・競馬場','loss',originalPrologue.slice(0,3),'p-ledger'),
+ 'p-ledger':d(0,'競馬場・帰り道','loss',originalPrologue.slice(3,6),'p-vow',{type:'ledger'}),
+ 'p-vow':d(0,'逆襲の始まり','hero',originalPrologue.slice(6,9),'m1-plan',{effect:'rage',headline:'打倒JRA　逆襲開始！'}),
+ 'm1-plan':d(1,'翌週・競馬場','hero',[hero('まずは小さな抵抗からや。')],'m1-mini'),
  'm1-mini':d(1,'競馬場・ミニゲーム','loss',[],'m1-result',{type:'mini'}),
  'm1-result':d(1,'その日の夕方','loss',[hero('……たったこれだけ！？'),hero('328万円取り返すまで、何年かかんねん！！'),narr('巨大組織の経営には何の変化もなかった。相手は主人公の存在すら知らない。')],'m1-idea',{type:'mini-report'}),
  'm1-idea':d(1,'帰り道・駅前','election',[['街頭演説の候補者','私が知事になれば、この県を変えます！'],hero('知事……？'),hero('そうか！！ 俺が権力者になったらええんや！！')],'m2-pref',{headline:'MISSION 01 CLEAR',effect:'victory'}),

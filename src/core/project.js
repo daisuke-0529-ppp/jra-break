@@ -1,5 +1,5 @@
-import {ACTIONS,GOALS,WEEKS} from '../data/projects/world-racing.js?v=0.0.31';
-import {mission03Intro} from '../data/scenarios/mission03-intro.js?v=0.0.31';
+import {ACTIONS,GOALS,WEEKS} from '../data/projects/world-racing.js?v=0.0.33';
+import {mission03Intro} from '../data/scenarios/mission03-intro.js?v=0.0.33';
 export const newProject=()=>({introIndex:0,phase:'intro',week:0,budget:4000,signatures:0,research:0,support:20,history:[]});
 export function nextIntro(p,skip=false){if(p?.phase!=='intro')return null;return {...p,introIndex:skip?mission03Intro.scenes.length:Math.min(mission03Intro.scenes.length,p.introIndex+1)};}
 export function startProject(p){return p?.phase==='intro'&&p.introIndex===mission03Intro.scenes.length?{...p,phase:'campaign'}:null;}

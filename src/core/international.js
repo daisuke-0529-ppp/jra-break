@@ -1,4 +1,4 @@
-import {ACTIONS,LIMIT,TARGET,PRIZES} from '../data/operations/international.js?v=0.0.31';
+import {ACTIONS,LIMIT,TARGET,PRIZES} from '../data/operations/international.js?v=0.0.33';
 const clamp=n=>Math.max(0,Math.min(100,n));
 const access=b=>({hill:.9,plain:1,urban:1.12}[b.site]??1);
 export function newInternational(b,s){if(b?.phase!=='complete'||s?.phase!=='complete')return null;return {phase:'active',week:0,cash:s.cash,initialCash:s.cash,trust:s.trust,fame:s.fame,condition:s.condition,reputation:15,ready:20,foreign:0,regions:0,invited:[],publicity:0,sponsor:false,domesticSponsor:s.sponsor,prize:3000,history:[],regular:[],spending:0,signing:0,result:null};}

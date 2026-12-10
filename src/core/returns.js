@@ -1,5 +1,5 @@
-import {LIMIT,RATES,DEFAULT_POLICY,TARGET} from '../data/operations/returns.js?v=0.0.31';
-import {allianceMetrics} from './alliance.js?v=0.0.31';
+import {LIMIT,RATES,DEFAULT_POLICY,TARGET} from '../data/operations/returns.js?v=0.0.33';
+import {allianceMetrics} from './alliance.js?v=0.0.33';
 const clamp=n=>Math.max(0,Math.min(100,n));
 export const validPolicy=p=>!!p&&RATES.includes(p.rate)&&['admission','stream','fund','maintenance'].every(k=>typeof p[k]==='boolean');
 const copyPolicy=p=>({rate:p.rate,admission:p.admission,stream:p.stream,fund:p.fund,maintenance:p.maintenance});

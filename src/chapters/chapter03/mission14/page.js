@@ -1,5 +1,5 @@
-import {ACTIONS,LIMIT,TARGET} from '../../../data/operations/dominance.js?v=0.0.31';
-import {dominanceCompare,dominanceMetrics,dominanceEstimate,dominanceReady} from '../../../core/dominance.js?v=0.0.31';
+import {ACTIONS,LIMIT,TARGET} from '../../../data/operations/dominance.js?v=0.0.33';
+import {dominanceCompare,dominanceMetrics,dominanceEstimate,dominanceReady} from '../../../core/dominance.js?v=0.0.33';
 const fmt=n=>n.toLocaleString('ja-JP'),yen=n=>`${fmt(n)}万円`,signed=n=>`${n>=0?'+':''}${yen(n)}`;
 function val(n,u){return u==='money'?`${(n/10000).toLocaleString('ja-JP',{maximumFractionDigits:1})}億円`:fmt(n)+(u==='people'?'人':u==='horses'?'頭':u==='percent'?'%':'');}
 function comparison(s){return `<div class="dom-comparison"><div class="dom-head"><b>JRA</b><b>全国競馬連盟</b></div>${dominanceCompare(s).map(m=>{const share=m.rival+m.player?100*m.rival/(m.rival+m.player):50;return `<article class="dom-metric"><h3>${m.name}</h3><div class="dom-values"><span class="${m.player<m.rival?'dom-win rival':''}">${val(m.rival,m.unit)}</span><span class="${m.ahead?'dom-win player':''}">${val(m.player,m.unit)}</span></div><div class="dom-bar"><i style="width:${share}%"></i><i style="width:${100-share}%"></i></div><small>${m.ahead?'✓ 連盟優勢':m.player===m.rival?'互角':'中央優勢'}</small></article>`;}).join('')}<div class="dom-score"><small>連盟の優勢項目</small><strong>${dominanceMetrics(s).wins} / 7</strong><span>目標：6項目以上（売上・支持率は必須）</span></div></div>`;}

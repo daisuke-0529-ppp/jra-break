@@ -1,7 +1,7 @@
-import {HORSES,ACTIONS,LIMIT,TARGET,LABELS} from '../../../data/training/horse.js?v=0.0.31';
-import {trainingCan,trainingReady,trainingValues,trialEstimate,newTraining} from '../../../core/training.js?v=0.0.31';
-import {horseArt} from '../../../components/horse-art.js?v=0.0.31';
-import {regularEstimate} from '../../../core/international.js?v=0.0.31';
+import {HORSES,ACTIONS,LIMIT,TARGET,LABELS} from '../../../data/training/horse.js?v=0.0.33';
+import {trainingCan,trainingReady,trainingValues,trialEstimate,newTraining} from '../../../core/training.js?v=0.0.33';
+import {horseArt} from '../../../components/horse-art.js?v=0.0.33';
+import {regularEstimate} from '../../../core/international.js?v=0.0.33';
 export const escapeName=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const yen=n=>`${n.toLocaleString('ja-JP')}万円`;
 const btn=(a,t,b)=>`<button type="button" class="ops-command" data-action="training-act" data-command="${a.id}" ${trainingCan(t,b,a.id)?'':'disabled'}><span class="ops-icon">${a.icon}</span><span><b>${a.name}</b><small>${a.desc}</small><small>${a.cost?'費用 '+yen(a.cost):'費用なし'}${a.fatigue?' ／ 疲労 '+(a.fatigue>0?'+':'')+a.fatigue:''}${a.id==='train-regular'?' ／ 予想収支 '+yen(regularEstimate(t,b).profit):''}</small></span><span>›</span></button>`;
