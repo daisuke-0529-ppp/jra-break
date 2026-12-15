@@ -1,8 +1,8 @@
-import {scenes} from '../data/adventure/chapter01.js?v=0.0.34';
-import {prefectures} from '../data/prefectures/index.js?v=0.0.34';
-import {rounds} from '../data/minigames/mission01.js?v=0.0.34';
-import {MAX_ACTIONS} from '../core/minigame.js?v=0.0.34';
-import {read,write} from '../core/save.js?v=0.0.34';
+import {scenes} from '../data/adventure/chapter01.js?v=0.0.35';
+import {prefectures} from '../data/prefectures/index.js?v=0.0.35';
+import {rounds} from '../data/minigames/mission01.js?v=0.0.35';
+import {MAX_ACTIONS} from '../core/minigame.js?v=0.0.35';
+import {read,write} from '../core/save.js?v=0.0.35';
 export const ADVENTURE_KEY='datou-jra:adventure:v1';
 export const ADVENTURE_REPLAY_KEY='datou-jra:adventure-replay:v1';
 export const sites={hills:'起伏のある丘陵地',plain:'アクセス重視の平地',coast:'観光と連携する海沿い'};

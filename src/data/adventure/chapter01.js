@@ -1,4 +1,4 @@
-import {prologue} from '../scenarios/prologue.js?v=0.0.34';
+import {prologue} from '../scenarios/prologue.js?v=0.0.35';
 // 文章と分岐を独立したデータにする。{{...}} はゲーム内設定の差し込み。
 const d=(mission,location,art,lines,next,extra={})=>({mission,location,art,lines,next,...extra});
 const hero=(text)=>['主人公',text]; const sec=text=>['秘書',text]; const chair=text=>['轟理事長',text]; const narr=text=>['ナレーション',text]; const staff=text=>['スタッフ',text]; const aide=text=>['JRA幹部',text];
