@@ -1,4 +1,4 @@
-import {prologue} from '../scenarios/prologue.js?v=0.0.33';
+import {prologue} from '../scenarios/prologue.js?v=0.0.34';
 // 文章と分岐を独立したデータにする。{{...}} はゲーム内設定の差し込み。
 const d=(mission,location,art,lines,next,extra={})=>({mission,location,art,lines,next,...extra});
 const hero=(text)=>['主人公',text]; const sec=text=>['秘書',text]; const chair=text=>['轟理事長',text]; const narr=text=>['ナレーション',text]; const staff=text=>['スタッフ',text]; const aide=text=>['JRA幹部',text];
@@ -6,9 +6,9 @@ export const titles=['俺の金を返せ','JRAに損させろ','権力を持て'
 const originalPrologue=prologue.scenes.map(({speaker,text})=>[speaker||'ナレーション',text]);
 export const scenes={
  // 旧版の独白を改行も含めそのまま使用。場面IDはセーブ互換のため維持する。
- 'p-loss':d(0,'ある週末・競馬場','loss',originalPrologue.slice(0,3),'p-ledger'),
- 'p-ledger':d(0,'競馬場・帰り道','loss',originalPrologue.slice(3,6),'p-vow',{type:'ledger'}),
- 'p-vow':d(0,'逆襲の始まり','hero',originalPrologue.slice(6,9),'m1-plan',{effect:'rage',headline:'打倒JRA　逆襲開始！'}),
+ 'p-loss':d(0,'ある週末・競馬場','loss',originalPrologue.slice(0,3),'p-ledger',{lineVisuals:prologue.scenes.slice(0,3)}),
+ 'p-ledger':d(0,'競馬場・帰り道','loss',originalPrologue.slice(3,6),'p-vow',{type:'ledger',lineVisuals:prologue.scenes.slice(3,6)}),
+ 'p-vow':d(0,'逆襲の始まり','hero',originalPrologue.slice(6,9),'m1-plan',{lineVisuals:prologue.scenes.slice(6,9)}),
  'm1-plan':d(1,'翌週・競馬場','hero',[hero('まずは小さな抵抗からや。')],'m1-mini'),
  'm1-mini':d(1,'競馬場・ミニゲーム','loss',[],'m1-result',{type:'mini'}),
  'm1-result':d(1,'その日の夕方','loss',[hero('……たったこれだけ！？'),hero('328万円取り返すまで、何年かかんねん！！'),narr('巨大組織の経営には何の変化もなかった。相手は主人公の存在すら知らない。')],'m1-idea',{type:'mini-report'}),

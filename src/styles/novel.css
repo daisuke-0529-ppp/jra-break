@@ -110,3 +110,13 @@
 /* Allow natural overflow for exceptionally short viewports or large text, never clip a line. */
 .large-text .adv-reader .adv-dialogues{min-height:180px;}
 .adv-reader:not([data-step="0"]) .adv-cg{animation:none;}
+
+/* The original opening is a pop comic, not an event-CG scene. Keep its stage
+   inside the modern one-tap reader; each line supplies its own visual. */
+.adv-reader .adv-pop-stage{flex:0 0 auto;min-width:0;}
+.adv-reader .adv-pop-stage .novel-stage{width:100%;aspect-ratio:16/9;max-height:clamp(96px,32dvh,280px);min-height:0;border-radius:10px;}
+.adv-reader .adv-pop-stage .novel-visual{min-height:0;overflow:hidden;}
+.adv-reader .adv-pop-stage .visual-icon{font-size:clamp(42px,11dvh,78px);}
+.adv-reader .adv-pop-stage .visual-label{font-size:clamp(14px,3.8vw,23px);}
+.adv-reader .adv-pop-stage .visual-title .visual-label{font-size:clamp(35px,12vw,70px);}
+@media(max-height:650px){.adv-reader .adv-pop-stage .novel-stage{max-height:28dvh;}}
